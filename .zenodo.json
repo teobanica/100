@@ -1,0 +1,27 @@
+{
+  "title": "Brownian perturbations of free group characters",
+  "description": "We study how free group characters change when the generators are perturbed by unitary Brownian motion. We bound the absolute trace of a product of m free unitary Brownian factors at time t by 1/(mt), allowing repetitions and arbitrary intervening unitaries free from the motions. For powers, we obtain the optimal constant 2/e and characterize equality via the Krzyz coefficient problem. On a graph of girth g, the sharp time for the trace modulus to fall to at most one half for all nonempty cyclically reduced closed walks using each edge at most twice is 2 log 2 / g. We compute finite matrix corrections by genus, calculate conditional expectations for normalizers of an irreducible subfactor and iterate the perturbations in the hyperfinite factor for lattice walks with bounded edge multiplicities. This release includes the 30-page preprint, LaTeX source, 4 Python programs and their reference outputs.",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Banica, Teodor",
+      "affiliation": "CY Cergy Paris Universit\u00e9",
+      "orcid": "0000-0003-4680-0364"
+    },
+    {
+      "name": "Chat"
+    }
+  ],
+  "keywords": [
+    "free group characters",
+    "unitary Brownian motion",
+    "free probability",
+    "random matrices",
+    "Cayley graphs",
+    "chord diagrams",
+    "Krzyz coefficient problem",
+    "subfactors",
+    "hyperfinite factor"
+  ]
+}
