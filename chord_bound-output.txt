@@ -1,0 +1,8 @@
+K4            girth 3:     30 walks up to length 12; max(P - bound) = -1.39e-07; max P at t=2log2/g: 0.4591
+K33           girth 4:    180 walks up to length 18; max(P - bound) = +3.33e-16; max P at t=2log2/g: 0.5000
+cube          girth 4:   1074 walks up to length 22; max(P - bound) = -1.87e-07; max P at t=2log2/g: 0.4482
+Petersen      girth 5:    828 walks up to length 22; max(P - bound) = -8.99e-08; max P at t=2log2/g: 0.4718
+Heawood       girth 6:    840 walks up to length 22; max(P - bound) = +4.44e-16; max P at t=2log2/g: 0.5000
+theta(2,2,2)  girth 4:     16 walks up to length 12; max(P - bound) = +3.33e-16; max P at t=2log2/g: 0.5000
+theta(2,3,3)  girth 5:     16 walks up to length 16; max(P - bound) = -8.99e-08; max P at t=2log2/g: 0.4718
+theta(1,2,3)  girth 3:     16 walks up to length 12; max(P - bound) = -4.72e-07; max P at t=2log2/g: 0.3817

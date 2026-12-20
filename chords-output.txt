@@ -1,0 +1,9 @@
+Checked genus zero against noncrossing on 1069 diagrams and 32054 subsets.
+Commutator: F = q^2 + q^3 - q^5, finite trace F + (1-F)/N^2.
+Three paths: F = 3q^4 - 2q^6, finite trace F + (1-F)/N^2.
+  N = 1    expected trace = 1
+  N = 2    expected trace = 5/8
+  N = 4    expected trace = 17/32
+  N = 16    expected trace = 257/512
+  N = infinity    expected trace = 1/2
+Two handles: verified the N^-4 term at q = 0.

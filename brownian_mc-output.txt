@@ -1,0 +1,6 @@
+N=3, t=0.7: max |E(B_ab conj B_cd) - formula| = 0.0045, max |E(B_ab B_cd) - formula| = 0.0059  (1/sqrt(S) = 0.0050)
+   mean of tr(B): 0.7047 vs e^(-t/2) = 0.7047
+three paths h=1, N=2, t=0.500: MC 0.7456 +- 0.0020, formula F+(1-F)/N^2 = 0.7430
+three paths h=1, N=4, t=0.693: MC 0.5308 +- 0.0013, formula F+(1-F)/N^2 = 0.5312
+three paths h=1, N=8, t=0.300: MC 0.8364 +- 0.0003, formula F+(1-F)/N^2 = 0.8359
+two handles, N=2, t=0.8: MC 0.5952 +- 0.0024, chords.py polynomial 0.5969

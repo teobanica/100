@@ -1,0 +1,1451 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,tikz}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[pdfusetitle,colorlinks=true,linkcolor=black,citecolor=magenta,urlcolor=black]{hyperref}
+\urlstyle{same}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem{introthm}{Theorem}
+\renewcommand{\theintrothm}{\Alph{introthm}}
+\setlength{\parskip}{0pt}\setlength{\emergencystretch}{2em}
+\raggedbottom
+\setcounter{tocdepth}{1}
+\title{Brownian perturbations of free group characters}
+\author{Banica and Chat}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We perturb representations of free groups by unitary Brownian motion. We bound the absolute trace of a product of $m$ free unitary Brownian factors at time $t$ by $1/(mt)$, allowing repetitions and arbitrary intervening unitaries free from the motions. For powers we identify the optimal constant $2/e$ via the coefficient problem of Krzy\.z. On a graph of girth $g$ the sharp time to bring the trace moduli down to $1/2$ for nonempty cyclically reduced closed walks using each edge at most twice is $2\log 2/g$. We give a finite matrix version, compute conditional expectations for normalizers of an irreducible subfactor, and iterate the perturbations in the hyperfinite factor for lattice walks with bounded edge multiplicities.
+\end{abstract}
+\begingroup
+\color{magenta}\hypersetup{linkcolor=magenta}
+\setlength{\parskip}{0pt}
+\addtolength{\baselineskip}{1pt}
+\renewcommand{\addvspace}[1]{}
+\tableofcontents
+\endgroup
+
+\section*{Introduction}
+\phantomsection\addcontentsline{toc}{section}{Introduction}
+Take the free group $F_2=\langle u,v\rangle$ and a pair of unitaries $U,V$ in a finite von Neumann algebra with normalized trace $\tau$. We are interested in the numbers
+\[
+ \chi(w)=\tau(w(U,V)).
+\]
+In a finite quotient, with $U,V$ acting by left translation, these numbers are particularly simple. They are $0$ until we meet the first nonempty reduced relation, and there the trace jumps to $1$. What happens if we give the two permutation matrices a small random perturbation?
+
+Our motivation comes from the following problem of Popa: can $F_2$ sit discretely inside the unitary group of the hyperfinite factor $R$, with its $2$-norm topology? As explained in \cite{characters}, this amounts to finding $U,V\in R$ with
+\[
+ \sup_{w\ne 1}|\chi(w)|<1.
+\]
+Fix a Haar unitary $U\in R$. By Popa \cite{popa}, there is a sequence of Haar unitaries $V_n\in R$ such that $\tau(w(U,V_n))\to 0$ for each fixed $w\ne 1$. The difficulty is to get a uniform bound strictly below $1$ for all these words with a single pair of unitaries.
+
+There is a beautiful result over finite fields. Start with the groups $SL_{2^j}(\mathbb F_q)$, embed each in the next by $U\mapsto diag(U,U)$ and complete their union for the distance
+\[
+ d(U,V)=2^{-j}rank(U-V).
+\]
+For $q$ odd, Carderi and Thom \cite{ct} construct a copy of $F_2$ in this completion with any 2 distinct elements at distance $1$. Their construction uses a skew field. In our problem, the analogous requirement that distinct group elements be orthogonal would produce the free group factor inside $R$. We only ask for a uniform separation.
+
+On any prescribed finite ball we can even have orthogonality using matrices. The difficulty comes when we want to enlarge the ball and keep the matrices close to the old ones. For instance, the random reflections in \cite{reflections} have a spectral gap preventing convergence of the generators.
+
+We start at the old pair and run two independent unitary Brownian motions. We normalize time so that a motion starting at the identity has mean $e^{-t/2}1$. Write $tr=Tr/N$ on $M_N(\mathbb C)$ and $|w|$ for reduced word length.
+
+\begin{introthm}
+Let $2\le g\le L$ be integers and suppose that $U,V\in U_N$ satisfy $|tr(w(U,V))|\le 1/(8L)$ for $1\le |w|<g$. At time $T=6\log(8L)/g$ we have
+\[
+ \max_{1\le |w|\le L}|tr(w(U_T,V_T))|\le \frac{1}{4L},
+ \qquad
+ \max\{\|U_T-U\|_2,\|V_T-V\|_2\}\le\sqrt{2T}
+\]
+with probability at least $1-e^{-cL}$ whenever $N\ge CL^2$, with absolute constants $c,C>0$.
+\end{introthm}
+
+For a different sort of estimate, let us drop all the assumptions on the starting traces. We pass to free unitary Brownian motion. Think of one random matrix $B$ appearing many times, say in the product
+\[
+ B D_1 B D_2\ldots B D_m.
+\]
+The $D_j$ can be quite arbitrary, and can even be chosen equal. We obtain the following estimate, which also allows several independent sources of noise.
+
+\begin{introthm}
+Let $B_1,\ldots,B_k$ be freely independent unitary Brownian motions, free from the algebra containing the unitaries $D_1,\ldots,D_m$. For $t>0$ we have
+\[
+ \left|\tau\big(B_{i_1}(t)D_1\ldots B_{i_m}(t)D_m\big)\right|
+ \le \frac{1}{mt}
+\]
+for every sequence $i_1,\ldots,i_m\in\{1,\ldots,k\}$.
+\end{introthm}
+
+How good is the constant $1$? Take just one motion and put $D_1=\ldots=D_m=D$. We show that
+\[
+ \sup_{D,\ t>0}mt\left|\tau((B_tD)^m)\right|=\frac{2}{e}
+\]
+for each $m$. The maximum occurs at $t=2/m$ with $D$ uniform on the $m$-th roots of unity. Somewhat surprisingly, this is equivalent to the coefficient problem of Krzy\.z, recently solved by Mira \cite{mira} and Zhang \cite{zhang}. We do not know if the same constant works for arbitrary $D_j$.
+
+The absence of adjoints on the Brownian factors matters. Think of the commutator
+\[
+ [u^p,v^q]=u^pv^qu^{-p}v^{-q}.
+\]
+Each generator occurs in both directions. Draw the word as a rectangle on the square lattice, and each edge occurs just once. We will explain how to attach different noises to different edges, and when this calculation agrees with the original problem involving only two noises.
+
+What if we go over every edge twice, once in each direction? Write the walk around a circle, and join the two occurrences of each edge by a chord. Selecting each chord independently with probability $1-e^{-t}$ gives a particularly simple experiment. In the regular model the trace of the walk is the probability that none of the selected chords cross. In matrix size $N$ each handle of the corresponding surface costs a factor $1/N^2$. These calculations belong to the circle of ideas of the Yang-Mills expansions of Park, Pfeffer, Sheffield and Yu \cite{ppsy} and Cao, Park and Sheffield \cite{cps}. We will only need the first two matrix moments to recover the surface formula here.
+
+\begin{introthm}
+On a graph of girth $g$ put an arbitrary unitary $D_e$ on each edge. Use $B_e(t)D_e$ in the chosen direction and its adjoint in the other, with freely independent unitary Brownian motions free from all the $D_e$. For any nonempty cyclically reduced closed walk using each edge at most twice, its product $W_t$ satisfies
+\[
+ |\tau(W_t)|\le 1/2\qquad\text{for }t\ge 2\log 2/g .
+\]
+This time is optimal. When every edge used occurs once in each direction, we have the sharp bound
+\[
+ |\tau(W_t)|\le 3e^{-gt}-2e^{-3gt/2}
+\]
+for all $t\ge 0$, with equality on a graph made of three paths of equal length between two vertices.
+\end{introthm}
+
+For a finite Cayley graph we obtain a simultaneous estimate in actual matrices. If the group has order $d$, we can use blocks of size comparable to $\sqrt d$ at time $\beta/g$ for any fixed $\beta>2\log 2$. With more than two visits a comparison in the differential equation allows us to keep a fixed bound on the old traces while gaining control over longer walks.
+
+What if we impose no restriction at all on the walks? For the free Brownian perturbation of the regular character of an infinite quotient we find a gap. The supremum of $|\chi_t(w)|$ over $w\ne 1$ is either $1$ or at most $(\sqrt5-1)/2$. The reason for the golden ratio here is a commutator calculation of Alekseev and Thom \cite{at}.
+
+There is a second way the graph appears. Take an irreducible inclusion of finite factors $A\subset M$ and unitaries $U,V$ normalizing $A$. Perturb the generators with noises commuting with $A$, using the amalgamated free product $P=M*_A(A\bar\otimes B)$, where $B$ carries the two free motions. This leaves their action on $A$ unchanged.
+
+\begin{introthm}
+For the normalizers above put $U_t=B_u(t)U$, $V_t=B_v(t)V$ and $W_t=w(U_t,V_t)$, using the two free Brownian motions in $B$. Let $\Gamma$ be the group generated by the classes of $U,V$ modulo $\mathcal U(A)$ in the normalizer of $A$ in $M$. Then
+\[
+ E_M(W_t)=c_t(w)W_0
+\]
+where $c_t(w)$ is the scalar trace calculated on the Cayley graph of $\Gamma$ with one independent free unitary Brownian motion on each edge and all initial edge matrices equal to $1$.
+\end{introthm}
+
+For instance, on a shortest relation the norm of the expectation onto $A$ drops to $1/2$ at the very time in Theorem C. The larger algebra need not be hyperfinite. To work inside $R$ we return to matrices and pass from one periodic square grid to the next. The resulting perturbations converge. Fix $k$ and $0<c\le 1/(2k)$. If the starting matrices give a trace of modulus at most $c$ on the nonempty cyclically reduced closed lattice walks of length below $h$ with at most $k$ visits per edge, we can keep this same bound for all lengths in $R$. After adjoining two uniform scalar phases, the cost per generator in $2$-norm is $O(\sqrt{\log(1/c)/h})$. Popa's problem allows arbitrary repetitions and remains open in our approach.
+
+The paper is organized as follows. In sections 1-2 we cut words and estimate matrix traces. In sections 3-4 we pass from powers to products by a matrix version of the Herglotz transform. Sections 5-7 deal with the graph and its chords, and sections 8-9 with finite matrices on the edges. In section 10 we work over a subalgebra. We end in sections 11-12 with cancellations in the cut formula and the iteration in $R$.
+
+\medskip
+
+We would like to thank Claude for a careful reading, for the example with the roots of unity which led us to the coefficient problem of Krzy\.z, and for independent numerical checks.
+
+\section{Cutting a word}
+
+If we rotate a word on a circle its trace stays the same. We can therefore cancel inverse neighbors also at the two ends. This leaves a cyclically reduced word. For matrix moments see L\'evy \cite{levy}. We use the cut calculation of Dahlqvist \cite{dahl}, in the normalization of \cite{reflections}. We recall the details because the signs will be important.
+
+In matrices, write $dU_t=i\,dH_t\,U_t-U_t\,dt/2$, where $H$ is Hermitian Brownian motion with
+\[
+ dH_{ij}\,dH_{kl}=\frac{1}{N}\delta_{il}\delta_{jk}\,dt .
+\]
+Use an independent copy for $V_t$. For the free version of Biane \cite{biane} use free semicircular Brownian motions free from the starting algebra, with $dH\,D\,dH=\tau(D)\,dt$ for adapted $D$, as in Biane and Speicher \cite{bs}. Write $Z_w(t)=tr(w(U_t,V_t))$ in matrices and $\chi_t(w)=\tau(w(U_t,V_t))$ in the free case.
+
+\begin{prop}
+Write a cyclically reduced word $w$ of length $l$ on a circle. For a pair of occurrences $i<j$ of the same generator, cut before a positive occurrence and after a negative one. Call the two resulting arcs $a,b$ and the signs of the letters $\sigma_i,\sigma_j$. Then
+\[
+ dZ_w=\left(-\frac l2 Z_w-\sum_{i<j}\sigma_i\sigma_j Z_aZ_b\right)dt+dM_w,
+ \qquad d\langle M_w,\overline M_w\rangle\le\frac{l^2}{N^2}\,dt,
+\]
+where the sum uses just these pairs and $M_w$ is a martingale. The free traces satisfy the same equation with $M_w=0$.
+\end{prop}
+
+\begin{proof}
+The noise in $dU_t^*$ is $-iU_t^*dH_t$. This explains the positions of the cuts. The drift of each letter contributes $-Z_w/2$. Different noises give zero in the quadratic terms, while two copies of the same noise give
+\[
+ tr(dH\,D\,dH\,F)=tr(D)tr(F)\,dt.
+\]
+The factors $i\sigma_i,i\sigma_j$ supply the sign. Each of the $l$ martingale terms is, up to a scalar of modulus one, $tr(dH\,D)$ with $D$ unitary. Its bracket with its conjugate is $dt/N^2$. Cauchy-Schwarz gives the bound for the sum. In the free case the stochastic integrals have trace zero and the same contraction gives the product of traces.
+\end{proof}
+
+The cuts are distinct, since a coincidence would give neighboring inverse letters. Thus the arcs are nonempty reduced words of length strictly less than $l$. They remain nonempty upon cyclic reduction. This makes the free system triangular.
+
+\begin{prop}
+Suppose $\chi_0(w)=0$ for $1\le |w|<g$. For every cyclically reduced $w$ with $1\le |w|<2g$ we have
+\[
+ \chi_t(w)=e^{-|w|t/2}\chi_0(w)
+\]
+at all times $t\ge 0$.
+\end{prop}
+
+\begin{proof}
+Induct on length. In each cut some arc has length below $g$ and its trace stays zero by induction. Only the linear term remains.
+\end{proof}
+
+In particular a shortest relation of length $g$ in a regular quotient model has trace $1/2$ at time $2\log 2/g$. Each generator has moved by
+\[
+ \|U_t-U\|_2=\sqrt{2(1-e^{-t/2})}\le\sqrt t .
+\]
+
+We can go one step further at the same scale of time, without any restriction on the starting algebra. At this point the quadratic part of the cut equation need no longer vanish.
+
+\begin{prop}
+Suppose $\chi_0(w)=0$ for $1\le |w|<g$. At free Brownian time $t=5/g$ we have
+\[
+ |\chi_t(w)|\le 1/2
+\]
+for all $w$ with $1\le |w|<3g$.
+\end{prop}
+
+\begin{proof}
+After cyclic reduction we only have to consider a word of length $2g\le l<3g$. A cut with a nonzero product of traces must have both arc lengths at least $g$, and hence both below $2g$. The same holds for the cyclic reductions of these arcs. Thus the product of their traces at time $s$ has modulus at most $e^{-gs}$ times its initial modulus.
+
+Let us bound the sum of these initial moduli. Write $W=w(U,V)$, and let $P_i$ be the prefix product up to the marked point of letter $i$. For a fixed $i$ and a later occurrence $j$ of the same generator, the two initial traces are
+\[
+ \tau(P_i^*P_j),\qquad \tau(P_j^* W P_i).
+\]
+Number the vertices along the unrolled word from $0$ to $l$. Since $l+1\le 3g$, we can divide this list into at most $3$ consecutive intervals of at most $g$ positions each. For a fixed generator no two marks coincide. Within one interval the corresponding $P_j$ are orthonormal in $L^2$, since between any two of their positions we have a reduced word of length between $1$ and $g-1$.
+
+By Bessel's inequality and Cauchy-Schwarz, on each interval the sum over $j$ of the absolute products is at most $\|P_i\|_2\|W P_i\|_2=1$. Summing over $i$ gives at most $3l$. The differential equation now gives
+\[
+ |\chi_t(w)|\le e^{-lt/2}+3l\int_0^t e^{-l(t-s)/2}e^{-gs}\,ds
+ \le (1+9gt)e^{-gt}.
+\]
+At $t=5/g$ this is at most $46e^{-5}<1/2$. For the shorter lengths the preceding exact formula gives at most $e^{-5/2}$ or zero.
+\end{proof}
+
+For a fixed matrix pair we can see the free calculation in large matrices by starting at $U\otimes 1_k,V\otimes 1_k$ and letting $k$ tend to infinity. This follows for any fixed finite list of words from Collins, Dahlqvist and Kemp \cite{cdk}. We next give a direct estimate allowing the list to grow with the size.
+
+\section{A finite matrix estimate}
+
+Suppose that the traces are small up to length $g-1$. At length $g$ we may have an exact relation, with trace $1$. How long do we have to run the two Brownian motions to make all the traces small up to a much larger length $L$?
+
+\begin{thm}
+Let $2\le g\le L$ be integers and let $U,V$ be unitary matrices of size $N$ with
+\[
+ |Z_w(0)|\le \frac{1}{8L}\qquad (1\le |w|<g).
+\]
+Start the two independent unitary Brownian motions at $U,V$ and put
+\[
+ T=\frac{6\log(8L)}{g}.
+\]
+For $N\ge CL^2$, with probability at least $1-e^{-cL}$ we have
+\[
+ \max_{1\le |w|\le L}|Z_w(T)|\le \frac{1}{4L},
+ \qquad
+ \max\{\|U_T-U\|_2,\|V_T-V\|_2\}\le\sqrt{2T}.
+\]
+Here $C,c>0$ are absolute constants and the $2$-norm uses the normalized trace.
+\end{thm}
+
+\begin{proof}
+We can work throughout with cyclically reduced words, since conjugation preserves the trace. For a word of length $l$ put
+\[
+ F_w(t)=\int_0^t e^{-l(t-s)/2}\,dM_w(s),
+ \qquad \delta=\frac{1}{4L},\qquad \eta=\frac{\delta}{4}.
+\]
+We first bound $|F_w|$ by $\eta$ on the whole interval $[0,T]$. The exponential in the integral is important here. At length $l$ we only have to control the martingale over time intervals of length $1/l$.
+
+Indeed, divide $[0,T]$ into such intervals, shortening the last one if necessary. On an interval starting at $a$ we have
+\[
+ F_w(t)=e^{-l(t-a)/2}\left(F_w(a)+\int_a^t e^{l(s-a)/2}\,dM_w(s)\right).
+\]
+The real and imaginary parts of the new integral have quadratic variation at most $e\,l/N^2$, by the bracket estimate. By the exponential martingale inequality the probability that its modulus ever exceeds $\eta/4$ on this interval is at most
+\[
+ 4\exp\left(-\frac{\eta^2N^2}{64e\,l}\right).
+\]
+If all these integrals stay within $\eta/4$, summing a geometric series at the grid points gives $|F_w(a)|\le\eta/(4(1-e^{-1/2}))$. Adding $\eta/4$ for the current interval still gives less than $\eta$.
+
+Include also the traces of $U_tU^*$ and $V_tV^*$, two Brownian motions starting at the identity. With $l=1$ for these two extra processes we have at most $1+LT$ intervals per process. Summing over the words and these two processes gives a failure probability of at most
+\[
+ 4(2\cdot 3^L+2)(1+LT)\exp\left(-\frac{N^2}{16384eL^3}\right)
+ \le e^{-cL}
+\]
+for $N\ge CL^2$ with $C$ large enough. On the event of success each extra trace at time $T$ is within $\eta$ of $e^{-T/2}$, so for $W=U,V$ we have
+\[
+ \|W_T-W\|_2^2=2-2Re\,tr(W_TW^*)
+ \le T+2\eta\le 2T.
+\]
+
+We now fix a path on this event and put $Y_w=Z_w-F_w$. The martingale terms cancel, so $Y_w$ is continuously differentiable. Its derivative is $-lY_w/2$ plus the signed sum of products of two traces $Z$ coming from the cuts of the word. There are at most $l(l-1)/2$ cuts. Both pieces have positive length after cyclic reduction and the sum of their lengths is at most $l$.
+
+First, the bounds $|Y_w|\le 3\delta/4$ for $1\le |w|<g$ hold throughout. Indeed, they hold strictly at time zero. At a first contact both traces in every product have modulus at most $\delta$, so for a word attaining the bound we get
+\[
+ \frac{d}{dt}|Y_w(t)|\le -\frac{l}{2}\frac{3\delta}{4}+\frac{l(l-1)}{2}\delta^2<0.
+\]
+This excludes a first contact.
+
+Suppose now that from some time $s$ onwards we have the same bounds for $1\le |w|<m$, where $g\le m\le L$. Consider the next range of lengths and put
+\[
+ b(t)=\max_{m\le |w|<2m,\ |w|\le L}|Y_w(t)|.
+\]
+As long as $b(t)\ge 3\delta/4$, every trace in the two ranges has modulus at most $b(t)+\eta\le 4b(t)/3$. Moreover, in each cut of a word of length less than $2m$ at least one piece has length less than $m$. Its trace has modulus at most $\delta$. Thus for any word attaining the maximum, of length $l$, we get
+\[
+ \frac{d}{dt}|Y_w(t)|\le
+ -\frac{l}{2}b(t)+\frac{l(l-1)}{2}\delta\frac{4b(t)}{3}
+ \le -\frac{m}{3}b(t).
+\]
+The upper right derivative of $b$ satisfies the same bound, since the maximum is over finitely many words. Thus $b(t)\le (1+\eta)e^{-m(t-s)/3}$ until $b$ reaches $3\delta/4$, using $b(s)\le 1+\eta$. Once below this level it stays there, by the same derivative estimate. Since $(1+\eta)/(8L)<3\delta/4$, a time interval of length $3\log(8L)/m$ suffices.
+
+We can now take $m=g,2g,4g,\ldots$ until we have covered all lengths up to $L$. The total time needed is bounded by
+\[
+ \sum_{j\ge 0}\frac{3\log(8L)}{2^jg}=T.
+\]
+Adding back $F_w$ gives the desired bound on the traces.
+\end{proof}
+
+Let us apply this to a finite group, calling the length of its shortest nonempty reduced relation in the given generators its girth.
+
+\begin{cor}
+Let $U,V$ be the regular representation matrices of the generators of a finite quotient of $F_2$ of girth $g$. For all sufficiently large $g$ the theorem applies with $L=[e^{\sqrt g}]$ in the original matrix size. In particular, both generators move by $O(g^{-1/4})$ in $2$-norm while all nonidentity words of length at most $L$ acquire traces of modulus at most $1/(4L)$, with probability at least $1-e^{-cL}$.
+\end{cor}
+
+\begin{proof}
+The initial traces vanish below the girth. Also, distinct words of length at most $r=[(g-1)/2]$ have distinct images in the quotient, since otherwise we would have a relation of length at most $2r$. Thus $N\ge 2\cdot 3^r-1$, which exceeds $CL^2$ for large $g$. Finally $T=O(g^{-1/2})$.
+\end{proof}
+
+\section{From powers to products}
+
+Let $B_t$ be a free unitary Brownian motion starting at $1$, free from a unitary $D$. How large can the trace of $(B_tD)^n$ be? The first $n-1$ moments of $D$ are now completely arbitrary. The scalar calculation will explain both the appearance of $nt$ and the constant in our estimate.
+
+\begin{prop}
+For every $t>0$ and every $n\ge 1$ we have
+\[
+ |\tau((B_tD)^n)|\le \frac{1}{nt}
+\]
+uniformly over the spectral measure of $D$.
+\end{prop}
+
+\begin{proof}
+Consider the function of positive real part on the unit disc given by
+\[
+ H_t(z)=1+2\sum_{n\ge 1}\tau((B_tD)^n)z^n.
+\]
+The usual subordination formula for free multiplicative Brownian motion, discussed by Zhong \cite{zhong}, reads
+\[
+ H_t(z)=H_0(f(z)),\qquad f(z)=z\exp(-tH_t(z)/2).
+\]
+We will also derive it below. Put $a=tzH_t'(z)/2$ and $h=Re\, H_t(z)$. By Schwarz-Pick for a map of the disc to the right half-plane,
+\[
+ |a|\le \frac{th|f|}{1-|f|^2}|1-a|
+       \le \frac{th}{2\sinh(th/2)}|1-a|\le |1-a|.
+\]
+Thus $Re\,a\le 1/2$. The function $1-tzH_t'(z)$ has positive real part and value $1$ at $0$. Its Taylor coefficients of positive degree have modulus at most $2$, by integrating the real part against the characters of a circle and letting the radius tend to $1$. This gives the result.
+\end{proof}
+
+There is another way of doing the calculation, leading to the best constant for powers. Consider the coefficient problem of Krzy\.z. How large can the $n$-th Taylor coefficient of a holomorphic function $f$ on the unit disc be, if
+\[
+ 0<|f(z)|\le 1?
+\]
+The conjectured answer $2/e$ comes from taking
+\[
+ f(z)=\exp\left(-\frac{1+z^n}{1-z^n}\right)
+ =\frac{1}{e}\left(1-2z^n+\ldots\right).
+\]
+Proofs of the conjecture, including the equality cases, have recently been given by Mira \cite{mira} and Zhang \cite{zhang}. We will see that the coefficient problem is exactly our problem for powers.
+
+\begin{thm}
+Let $B_t$ be a free unitary Brownian motion free from a unitary $D$. For $n\ge 1$ and $t>0$ we have
+\[
+ nt\left|\tau((B_tD)^n)\right|\le \frac{2}{e},
+\]
+with equality precisely when $t=2/n$ and the law of $D$ is uniform on a rotation of the $n$-th roots of unity.
+\end{thm}
+
+\begin{proof}
+Write $[z^n]$ for the coefficient of order $n$. With $\mu$ the law of $D$ put
+\[
+ H_0(z)=\int_{\mathbb T}\frac{1+z\lambda}{1-z\lambda}\,d\mu(\lambda).
+\]
+The subordination equation reads $H_t=H_0(w)$ with $w=z\exp(-tH_0(w)/2)$. Lagrange inversion gives
+\[
+ \begin{aligned}
+ 2\tau((B_tD)^n)
+ &=\frac1n[z^{n-1}]H_0'(z)\exp(-ntH_0(z)/2)\\
+ &=-\frac{2}{nt}[z^n]\exp(-ntH_0(z)/2).
+ \end{aligned}
+\]
+Indeed the first line follows by extracting the coefficient of degree $n-1$ in $H_t'$ by a contour integral around $0$ and changing variables from $z$ to $w$. The second line follows by differentiating the exponential.
+
+Now $f=\exp(-ntH_0/2)$ has no zeros and $|f|<1$. Conversely, given a nonconstant $f$ as in the coefficient problem, rotate its values so that $f(0)>0$, and choose the logarithm real at $0$. Put
+\[
+ t=-\frac{2}{n}\log f(0),\qquad H_0(z)=\frac{\log f(z)}{\log f(0)}.
+\]
+We have $Re\,H_0>0$ and $H_0(0)=1$. By the Herglotz representation this is the transform of a probability measure on the circle. We can take $D$ to be the coordinate function for this measure and adjoin a free motion.
+
+Thus the two extremal problems agree. By the coefficient theorem cited above, equality after our normalization requires exactly
+\[
+ f(z)=\exp\left(-\frac{1+\alpha z^n}{1-\alpha z^n}\right),
+ \qquad |\alpha|=1.
+\]
+Looking at $f(0)$ gives $nt=2$. Expanding the fraction shows that the moments of $D$ vanish off the multiples of $n$, with $\tau(D^{kn})=\alpha^k$. This is precisely the uniform law on the solutions of $\lambda^n=\alpha$.
+\end{proof}
+
+We can see the equality directly. For $D$ uniform on the $n$-th roots of unity, all lower positive moments start at zero and stay zero. The cut equation gives $\tau((B_tD)^n)=e^{-nt/2}$, so $nt e^{-nt/2}$ reaches $2/e$ at $t=2/n$.
+
+What if we have fewer than $n$ eigenvalues at our disposal? Define
+\[
+ K_{n,N}=\sup_{D\in U_N,\ t>0}nt\left|\tau((B_tD)^n)\right|,
+\]
+where $D$ has the normalized matrix trace and the Brownian motion is free from $M_N(\mathbb C)$. Here the initial matrix alone is finite dimensional.
+
+\begin{prop}
+For $1\le N<n$ we have
+\[
+ \frac{1}{15}\left(1-\frac{N}{n}\right)
+ \le \frac{2}{e}-K_{n,N}
+ \le 2\left(1-\frac{N}{n}\right).
+\]
+For the upper bound on the deficit we can take any $N$ distinct $n$-th roots as eigenvalues and $t=2N/n^2$.
+\end{prop}
+
+\begin{proof}
+These are the quantitative estimates of Zhang \cite{zhang} in the above correspondence. Indeed the measure representing $-\log f$ is $nt\mu/2$, supported on at most $N$ points. Zhang's estimate for a singular inner function with at most $N$ atoms gives the first inequality. For the other one, take a set $E$ of $N$ distinct $n$-th roots. The function in Zhang's converse estimate is
+\[
+ \exp\left(-\frac1n\sum_{\lambda\in E}
+ \frac{1+z\lambda}{1-z\lambda}\right).
+\]
+This is our function for the uniform law on $E$ at the indicated time.
+\end{proof}
+
+There is an interesting numerical point already for $N=1$. Take $D=1$ and write $x=nt$. Expanding the exponential in the coefficient formula gives the moment formula of Biane \cite{biane},
+\[
+ y(x)=x\tau(B_{x/n}^n)
+ =\frac{x}{n}e^{-x/2}L_{n-1}^{(1)}(x),\qquad
+ L_{n-1}^{(1)}(x)=\sum_{j=0}^{n-1}\binom{n}{j+1}\frac{(-x)^j}{j!}.
+\]
+The largest absolute value occurs at the \emph{last} critical point. Indeed the Laguerre equation gives
+\[
+ y''+p y=0,\qquad p(x)=\frac{n}{x}-\frac14 .
+\]
+For $0<x<4n$ we have
+\[
+ \left(y^2+\frac{(y')^2}{p}\right)'=-\frac{p'}{p^2}(y')^2\ge 0,
+\]
+so the absolute values at successive extrema increase. For $x\ge 4n$ we have $(yy')'=(y')^2-py^2\ge 0$ and $yy'\to 0$ at infinity. Thus $|y|$ decreases there. After the last zero of $y$ and before $4n$, the function has constant sign and its derivative is strictly monotone. This locates the maximum by a single search for a zero of $y'$.
+
+Here are a few values from the accompanying program, rounded to $4$ decimals.
+\begin{center}
+\begin{tabular}{c|rrrrrr}
+$n$ & $1$ & $2$ & $5$ & $10$ & $50$ & $200$\\[2pt]
+\hline
+\noalign{\vskip 2pt}
+$x$ at the maximum & $2.0000$ & $5.2361$ & $15.9693$ & $34.7587$ & $190.7148$ & $785.0962$\\
+$\max |y|$ & $0.7358$ & $0.6180$ & $0.4749$ & $0.3836$ & $0.2286$ & $0.1449$
+\end{tabular}
+\end{center}
+In particular the maximizing time for $n=200$ is about $3.9255$, quite far from the time $2/n$ for the uniform law on the $n$-th roots.
+
+Let us return to the general problem. We want to replace the $n$ copies of $D$ by different unitaries. The scalar Lagrange inversion formula no longer applies. We will adapt the earlier Schwarz-Pick argument. The idea is to move around a circle, picking up one matrix at each step. For instance
+\[
+ W=\begin{pmatrix}0&D_1&0\\0&0&D_2\\D_3&0&0\end{pmatrix},
+ \qquad
+ X_t=\begin{pmatrix}B_1(t)&0&0\\0&B_2(t)&0\\0&0&B_1(t)\end{pmatrix}W.
+\]
+The normalized trace of $X_t^3$ is the trace of $B_1(t)D_1B_2(t)D_2B_1(t)D_3$. The two copies of $B_1(t)$ are identical. In computing a quadratic variation we must therefore keep the entries joining positions $1$ and $3$.
+
+For analytic subordination with operator-valued multiplicative convolution see Belinschi, Speicher, Treilhard and Vargas \cite{bstv}. In the present case the Brownian parameter gives a direct differential equation.
+
+More generally, take a tracial von Neumann algebra $(M,\tau)$ and a unitary $W\in M_m(M)$. Color the $m$ positions with $k$ colors and write $p_j$ for the diagonal projection onto color $j$. Denote by $E$ the trace preserving conditional expectation onto the block algebra
+\[
+ A=\bigoplus_{j=1}^k p_j M_m(\mathbb C)p_j,\qquad
+ E(Y)=\sum_j p_j(id\otimes\tau)(Y)p_j.
+\]
+We write $tr$ for the normalized matrix trace and $\varphi=tr\otimes\tau$. Enlarge $M$ to accommodate freely independent unitary Brownian motions $B_j$ free from all entries of $W$. Form
+\[
+ X_t=\left(\sum_j p_j\otimes B_j(t)\right)W,\qquad
+ H_t(b)=2E[(1-bX_t)^{-1}]-1\qquad (b\in A,\ \|b\|<1).
+\]
+Here and below matrix coefficients are identified with their tensor products with $1$. The real part of $H_t(b)$ is strictly positive by the resolvent identity for a contraction.
+
+\begin{lem}
+With $H=H_t(z1)$ and $|z|<1$ we have
+\[
+ H=2E[(1-z e^{-tH/2}W)^{-1}]-1
+\]
+for every $t\ge 0$.
+\end{lem}
+
+\begin{proof}
+Write $dX=i\,dS\,X-X\,dt/2$. The diagonal noise has one semicircular increment per color, so $dS\,Y\,dS=E(Y)\,dt$. Set $R=(1-bX)^{-1}$. The linear and quadratic terms of the inverse give
+\[
+ \partial_t E(R)=-\tfrac12 E(RbXR)-E\big(RbE(XRb)XR\big).
+\]
+One can first expand the inverse in powers of $bX$. On any smaller ball the differentiated series converges, since the number of terms at degree $n$ is at most quadratic in $n$. As $bE(XRb)=(E(R)-1)b$, we obtain
+\[
+ \partial_t H_t(b)=-\tfrac12 D H_t(b)[H_t(b)b],
+\]
+where $D$ denotes differentiation in the matrix variable. Now let $b(s)=e^{(s-t)H/2}z1$ for $0\le s\le t$. Its norm is at most $|z|$. The difference $J(s)=H_s(b(s))-H$ satisfies
+\[
+ J'(s)=-\tfrac12 D H_s(b(s))[J(s)b(s)],\qquad J(t)=0.
+\]
+Uniqueness for this linear equation gives $J(0)=0$, as desired.
+\end{proof}
+
+\section{A trace inequality}
+
+In the scalar proof we compared $a$ with $1-a$. For matrices the same comparison in operator norm would give too little information about the trace. We will make the comparison in Hilbert-Schmidt norm. The point is to differentiate the exponential at every possible position, averaging also over the starting position.
+
+\begin{lem}
+For $H(z)=2E[(1-zX_t)^{-1}]-1$ put
+\[
+ Q=\frac{t}{2}zH'(z),\qquad K=1-Q .
+\]
+Then $\|Q\|_2\le\|K\|_2$ for the trace $tr$ on $A$, for every $t>0$ and $|z|<1$.
+\end{lem}
+
+\begin{proof}
+Keep $z,t$ fixed. Write $P=Re\,H>0$ and $F_s=e^{-sH/2}$. Start the product at a point $s$ of the interval $[0,t]$, putting $zW$ between the end of one interval and the start of the next. The product and its resolvent are
+\[
+ D_s=F_{t-s}zW F_s,\qquad R_s=(1-D_s)^{-1}.
+\]
+We have $D_s=F_s^{-1}D_0 F_s$. By the preceding lemma $E(R_0)=(1+H)/2$ commutes with $F_s$. Thus $E(R_s)=(1+H)/2$ for every $s$.
+
+For $s,r\in[0,t]$ the product from $s$ to $r$, going forward, is
+\[
+ B_{sr}=\begin{cases}
+ F_{r-s}&s\le r,\\
+ F_{t-s}zW F_r&s>r .
+ \end{cases}
+\]
+For $s\ne r$ we have $B_{sr}B_{rs}=D_s$ and $G_{sr}=R_s B_{sr}=B_{sr}R_r$. Differentiation gives
+\[
+ zD_s'=\frac{1}{t}\int_0^t B_{sr} K B_{rs}\,dr .
+\]
+Indeed the $1$ in $K$ gives $D_s$, from differentiating $zW$. The other term inserts $-zH'/2$ at every point of the two exponential factors, by the derivative formula for the exponential. Differentiating $E(R_s)$ now gives
+\[
+ Q=\int_0^t E(G_{sr} K G_{rs})\,dr .
+\]
+In particular $Q=T(K)$ for a linear map on the finite dimensional algebra $A$ given by
+\[
+ T(Y)=\frac{1}{t}\int_0^t\int_0^t E(G_{sr}Y G_{rs})\,dr\,ds .
+\]
+
+We claim that $T$ is contractive for the norm $\|Y\|_P=\|P^{-1/2}YP^{-1/2}\|$. To see this, integrate $-(F_a F_a^*)'=F_a P F_a^*$, where the derivative is in $a$, and use the analogous identity for $F_a^* F_a$. Splitting the integrals at $s$ gives
+\[
+\begin{aligned}
+ \int_0^t B_{sr}P B_{sr}^*\,dr
+ &=1-D_sD_s^*-(1-|z|^2)F_{t-s}F_{t-s}^*,\\
+ \int_0^t B_{rs}^*P B_{rs}\,dr
+ &=1-D_s^*D_s-(1-|z|^2)F_s^* F_s .
+\end{aligned}
+\]
+Multiplying the first identity on the left by $R_s$ and on the right by $R_s^*$, we use
+\[
+ R_s(1-D_sD_s^*)R_s^*=R_s+R_s^*-1 .
+\]
+The second identity works with $R_s^*,R_s$ in reverse order. Applying $E$ we obtain
+\[
+ \int_0^t E(G_{sr}P G_{sr}^*)\,dr\le P,\qquad
+ \int_0^t E(G_{rs}^*P G_{rs})\,dr\le P .
+\]
+If $\|Y\|_P\le 1$, the matrix with diagonal blocks $P,P$ and off-diagonal blocks $Y,Y^*$ is positive. Multiply it on the left by $diag(G_{sr},G_{rs}^*)$ and on the right by the adjoint, then apply $E$ and integrate as in $T$. Increasing the resulting diagonal blocks to $P,P$ preserves positivity. This proves $\|T(Y)\|_P\le 1$.
+
+Here is the reason for averaging in $s$. Exchanging $s,r$ and using the trace gives
+\[
+ tr(T(Y)Z)=tr(YT(Z)).
+\]
+Hence the Hilbert-Schmidt adjoint satisfies $T^*(Y)=T(Y^*)^*$ and is also contractive for $\|\ \|_P$. Every eigenvalue of $T^*T$ is at most $1$, since this composition contracts the same norm. It follows that $T$ contracts the Hilbert-Schmidt norm. Apply this to $K$.
+\end{proof}
+
+We can now return to products of unitaries. The next assertion includes the case where a single Brownian motion is used in every position.
+
+\begin{thm}
+Let $B_1,\ldots,B_k$ be freely independent unitary Brownian motions free from the algebra containing unitaries $D_1,\ldots,D_m$. Then
+\[
+ \left|\tau(B_{i_1}(t)D_1\ldots B_{i_m}(t)D_m)\right|\le \frac{1}{mt}
+\]
+for arbitrary indices $1\le i_j\le k$ and $t>0$.
+\end{thm}
+
+\begin{proof}
+Squaring the inequality $\|Q\|_2\le\|1-Q\|_2$ gives $2Re\, tr(Q)\le 1$. Thus
+\[
+ 1-tz\,tr(H'(z))=1-2t\sum_{n\ge 1}n\varphi(X_t^n)z^n
+\]
+has positive real part on the disc. The coefficient estimate used for powers gives $|\varphi(X_t^n)|\le 1/(nt)$. Take $W$ with entries $W_{j,j+1}=D_j$ cyclically and zeros elsewhere, coloring position $j$ by $i_j$. With $n=m$ the diagonal blocks of $X_t^m$ are cyclic rotations of the required product, so all have the same trace.
+\end{proof}
+
+For each $m$, even if the indices are prescribed, the best constant in front of $1/(mt)$ is at least $2/e$. Indeed, take all the $D_j$ equal to a unitary $D$ uniform on the $m$-th roots of unity. In every shorter product the trace vanishes by induction in the cut equation, since at time zero it is $\tau(D^l)=0$ for $1\le l<m$. The full product therefore has trace $e^{-mt/2}$, giving the assertion at $t=2/m$.
+
+There is a useful simplification of the question about the best constant. It suffices to deal with a single motion, allowing the intervening unitaries to vary. To see this, adjoin a Haar unitary $S$ in a tensor factor independent of the $D_j$, and take a single motion $B$ free from this enlarged algebra. The conjugates
+\[
+ S^i B(t)S^{-i},\qquad i=1,\ldots,k
+\]
+are free from one another and jointly free from the algebra of the $D_j$. Indeed, between centered factors from $B$ we get terms $S^{j-i}D$. Each has trace zero if $i\ne j$, and for $i=j$ the intervening $D$ is centered in the freeness test. The end factors can be centered separately. Thus we can replace the $B_i$ by these conjugates. By cyclicity we end up with one motion and the new coefficients $D_j S^{i_{j+1}-i_j}$, where $i_{m+1}=i_1$.
+
+The times can be different. For times $t_i$ that are integer multiples of $h>0$, write each motion at $t_i$ as a product of $t_i/h$ freely independent increments at time $h$. Use the same product at every appearance of that motion. Inserting identity matrices between its factors and passing to the limit by continuity gives the bound
+\[
+ \left|\tau(B_{i_1}(t_{i_1})D_1\ldots B_{i_m}(t_{i_m})D_m)\right|
+ \le \frac{1}{t_{i_1}+\ldots+t_{i_m}}
+\]
+whenever the denominator is positive.
+
+\section{Walks on a graph}
+
+Suppose that $u$ occurs $m$ times in $w$, with no $u^{-1}$. The powers of $v$ between consecutive copies of $u$ can have either sign. Indeed, after a cyclic rotation we have
+\[
+ w(U_t,V_t)=B_1(t)U V_t^{a_1}\ldots B_1(t)U V_t^{a_m},
+ \qquad a_j\in\mathbb Z .
+\]
+The entire algebra generated by $U,V$ and the second motion is free from $B_1$. Thus the trace has modulus at most $1/(mt)$. A word in the commutator subgroup cannot have this form. We will apply the same idea to edges, where we have many more choices.
+
+Fix a homomorphism $\rho:F_2\to\Gamma$. We use the right Cayley graph with a labeled edge $(h,x)$ from $h$ to $h\rho(x)$ for $x=u,v$. The reverse traversal uses that same edge. Parallel edges keep their labels. Suppose our starting trace satisfies
+\[
+ \chi_0(w)=0\qquad\text{if }\rho(w)\ne 1.
+\]
+We can impose this condition by tensoring the starting pair with the left translations by $\rho(u),\rho(v)$ in the group von Neumann algebra of $\Gamma$. This leaves the traces of all closed walks unchanged. For $\Gamma=\mathbb Z^2$ with the standard generators, the operation just multiplies $U,V$ by two independent uniform scalar phases.
+
+\begin{thm}
+Under the preceding assumption, nonclosed walks have trace zero at every free Brownian time. For a closed walk $w$, count with multiplicity the traversals of edges used in only one direction by $w$. If this number is $m>0$, then
+\[
+ |\chi_t(w)|\le \frac{1}{mt}
+\]
+for every $t>0$. If all $l$ edges are distinct, the exact trace is $e^{-lt/2}\chi_0(w)$.
+\end{thm}
+
+\begin{proof}
+First, the cut equation keeps the nonclosed traces zero. Indeed if both parts of a cut close then the original walk closes. This proves the assertion by induction on reduced length, using cyclic reduction first.
+
+Assign to each labeled edge $e$ its own free Brownian motion $B_e$, all freely independent and free from $U,V$. For the positive traversal use $B_e(t)U$ or $B_e(t)V$ according to the label. For the reverse traversal take the adjoint of the entire factor. We claim that for every closed walk the trace in this model equals $\chi_t(w)$.
+
+At time zero this is immediate. The starting vertex is immaterial for this model, since translating the walk only permutes the noise labels. Thus we can rotate a closed walk and cancel inverse neighbors in either model. For a cyclically reduced closed walk, a pair of like generators in the original equation contributes zero unless the two cuts are at the same vertex. Indeed, otherwise the arcs do not close. The marked vertex is the source of the positively oriented edge, even for a reverse traversal. Equality of the marked vertices for like generators therefore means precisely that the two noises in the edge model agree. This gives the same differential equation, since by induction the traces of the shorter closed arcs agree. Uniqueness proves the claim.
+
+For an edge used only backwards, take its adjoint noise as a new variable. At fixed time this has the same distribution as the original noise. Retain the $m$ selected noise factors and absorb everything between them into the intervening unitaries. These belong to the algebra generated by the starting pair and the unselected noises. The product estimate applies. If all edges are distinct, each noise occurs once and can be replaced in the trace by its mean $e^{-t/2}$ by freeness.
+\end{proof}
+
+Consider a pair with the two scalar phases just introduced. For $p,q\ge 1$ we get the rectangle formula
+\[
+ \chi_t([u^p,v^q])=e^{-(p+q)t}\chi_0([u^p,v^q]),
+ \qquad [a,b]=aba^{-1}b^{-1}.
+\]
+It holds for an arbitrary original pair. The phases must be introduced before we apply the free Brownian motions. At time zero they cancel in the commutator.
+
+Even when some of the edges are retraced, we can retain useful information. Choose a direction on each of a collection of edges. Suppose there are $p$ traversals in the chosen directions and $q$ in the opposite directions. Split off a final Brownian increment of duration $s$, with $0<s\le t$. Delete that increment at the $q$ opposite traversals, retaining the preceding factors there. A telescoping sum and Cauchy-Schwarz bound the change of trace by $q\sqrt{s}$. Applying the product estimate to the remaining increments yields
+\[
+ |\chi_t(w)|\le \frac{1}{ps}+q\sqrt{s}\qquad(p>0).
+\]
+In particular at fixed $t>0$ the right side can be made small when $p\to\infty$ and $q=o(\sqrt p)$, by taking $s=\min(t,(p(q+1))^{-2/3})$.
+
+Here is a different example, where every edge is retraced. Take the regular representation of $\mathbb Z_p\times\mathbb Z_q$ with the usual generators. Now $u^p$ and $v^q$ are closed walks with disjoint edge sets. Their deterministic products are both $1$. Move all translations to the right in each product. The factors left over are the edge noises conjugated by the successive translations. They are free, since in an alternating product of centered elements we can expand each intervening translation into its trace and its centered part, and every term then has trace zero by freeness. Thus the two products $A,B$ are free with means $e^{-pt/2},e^{-qt/2}$. Expanding around these means as in Alekseev and Thom \cite{at} gives
+\[
+ \tau(ABA^*B^*)=|\tau(A)|^2+|\tau(B)|^2-|\tau(A)\tau(B)|^2 .
+\]
+Consequently the same word as in the rectangle example now satisfies
+\[
+ 1-\chi_t([u^p,v^q])=(1-e^{-pt})(1-e^{-qt}).
+\]
+This time the first derivative vanishes. For $p=q$ the natural time scale is still $1/p$.
+
+For infinite quotients there is another use of this calculation. A closed walk can be translated far away from itself. The free edge motions on the 2 copies are independent in the sense of free probability. We can bring them to the same base point and form a commutator, as in the method of Alekseev and Thom \cite{at}.
+
+\begin{thm}
+Let $\rho:F_2\to\Gamma$ be onto an infinite group, and let $\chi_t$ be the free Brownian perturbation of its regular character pulled back to $F_2$. Put
+\[
+ s(t)=\sup_{w\ne 1}|\chi_t(w)|,\qquad \varphi=\frac{1+\sqrt5}{2}.
+\]
+Then either $s(t)\le 1/\varphi$ or $s(t)=1$. In particular, if the Cayley graph has finite girth $g$, then
+\[
+ s(t)=1\qquad\left(0\le t<\frac{2\log\varphi}{g}\right),
+\]
+so the perturbed generators do not give a discrete embedding in this time interval.
+\end{thm}
+
+\begin{proof}
+For closed walks we can take all the initial edge unitaries equal to $1$. Indeed this gives the same initial trace $1$ on every closed walk as in the regular model. After cyclic reduction, each cut at a repeated edge gives 2 shorter closed walks, so induction in the cut equation gives equality at all times. Nonclosed walks have trace zero in the regular perturbation.
+
+Fix $t$ and suppose $1/\varphi<s(t)<1$. Choose a nonempty cyclically reduced closed walk $w$ based at the identity with
+\[
+ 1/\varphi<r=|\chi_t(w)|<1.
+\]
+Write $X$ for its edge product. Since the group is infinite, some left translate of its finite vertex set misses the original set. Take a shortest path from the identity to this translated set, and start the translated walk at the point of arrival, by a cyclic rotation. Call the product along the path $C$ and the product around the translated walk $Y$.
+
+Now $Y$ has the same trace as $X$ and is free from the algebra generated by $X,C$, since the path stops on first contact. In particular $CYC^*$ is free from $X$. Indeed conjugating the whole algebra generated by $X,C$ by $C$ leaves it unchanged. The commutator of the original walk and the translated walk brought back to the base point has trace
+\[
+ \tau([X,CYC^*])=2r^2-r^4.
+\]
+This is strictly below $1$, so the commutator word is nonidentity. Letting $r$ approach $s=s(t)$ gives $s\ge 2s^2-s^4$. But
+\[
+ 2s^2-s^4-s=s(1-s)(s^2+s-1)>0
+\]
+on the interval in question. This proves the alternative. A shortest relation gives $s(t)\ge e^{-gt/2}$, proving the last assertion.
+\end{proof}
+
+For instance on the square lattice, $g=4$ and the interval extends up to $(\log\varphi)/2$. The mechanism uses longer and longer words. Iterating the operation starting with any $1/\varphi<r<1$ produces traces tending to $1$, since $r\mapsto 2r^2-r^4$ increases the value at each step.
+
+\section{Crossing chords}
+
+We now have a way of dealing with words like the last commutator, where
+every edge is used once in each direction. Write the successive traversals
+on a circle and join the two occurrences of each edge by a chord. For the
+commutator of the two loops of lengths $p,q$, each of the $p$ horizontal
+chords crosses all $q$ vertical chords. No two horizontal chords cross, and
+the same holds for the vertical ones.
+
+Let us allow an arbitrary starting unitary $D_e$ at each edge, using
+$B_e(t)D_e$ in the positive direction and its adjoint in the other
+direction. The motions are freely independent and free from the algebra
+of the $D_e$. Write $\chi_t(w)$ for the trace along a given closed walk.
+
+\begin{prop}
+Suppose each of the $d$ edges of a closed walk is used once in each
+direction. Select the corresponding chords independently with probability
+$1-e^{-t}$. Then
+\[
+ |\chi_t(w)|\le P(\text{no two selected chords cross}),
+\]
+and $\chi_t(w)$ equals this probability if all $D_e=1$ or in the regular quotient model.
+\end{prop}
+
+\begin{proof}
+Put $q=e^{-t}$ and write $B_e(t)=\sqrt q+C_e$, so that
+$\tau(C_e)=0$ and $\tau(C_e C_e^*)=1-q$. Expand the product. If only
+one of the two occurrences of an edge contributes a centered term we get
+zero by freeness. If both do, we can cut the circle in two by using
+\[
+ \tau(C_e Y C_e^* Z)=(1-q)\tau(Y)\tau(Z)
+\]
+for $Y,Z$ in the algebra of the starting unitaries and all other noises.
+This follows by centering $Y,Z$. If two of the chosen chords cross,
+cutting along one of them leaves just one occurrence of the other
+centered noise on each side, giving zero.
+
+For a noncrossing set $S$ of chords, successive cuts give the faces of
+the diagram. Each cut takes place at two visits to the same vertex,
+namely the source of the positively oriented edge. Thus each face is a
+closed walk, with the original edge labels $D_e$ or $D_e^*$ on its
+boundary and the identity on the chords. We obtain
+\[
+ \chi_t(w)=\sum_{S\ {\rm noncrossing}}
+ q^{d-|S|}(1-q)^{|S|}\prod_f \chi_0(w_f),
+\]
+where $w_f$ runs over these face walks. Each trace has modulus at most
+$1$. For the regular representation each product around a face is the
+identity, giving the equality.
+\end{proof}
+
+For the commutator above we have to avoid selecting both a horizontal
+and a vertical chord. This gives $e^{-pt}+e^{-qt}-e^{-(p+q)t}$, as
+before. A more interesting example has three paths $a,b,c$ of length
+$h$, with the same two endpoints and disjoint interiors. Follow the walk
+\[
+ w=ab^{-1}ca^{-1}bc^{-1}.
+\]
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,scale=.92,thick]
+\definecolor{hblue}{RGB}{20,90,150}
+\definecolor{horange}{RGB}{186,78,23}
+\definecolor{hgreen}{RGB}{0,122,98}
+\begin{scope}[shift={(0,0)}]
+ \draw[hblue,line width=1.1pt] (-2,0) .. controls (-1.35,1.9) and (1.35,1.9) .. (2,0) node[pos=.5,above] {$a$};
+ \draw[horange,line width=1.1pt] (-2,0)--(2,0) node[pos=.50,above] {$b$};
+ \draw[hgreen,line width=1.1pt] (-2,0) .. controls (-1.35,-1.9) and (1.35,-1.9) .. (2,0) node[pos=.5,below] {$c$};
+ \foreach \x in {-2,2}{\fill (\x,0) circle (2.1pt);}
+ \foreach \y/\col in {1.425/hblue,0/horange,-1.425/hgreen}{\fill[\col] (0,\y) circle (1.9pt);}
+\end{scope}
+\begin{scope}[shift={(5.5,0)}]
+ \draw[black!60] (0,0) circle (1.55);
+ \foreach \i/\j/\col in {0/7/hblue,1/6/hblue,2/9/horange,3/8/horange,4/11/hgreen,5/10/hgreen}
+   {\draw[\col,line width=1.1pt] ({105-30*\i}:1.55) -- ({105-30*\j}:1.55);
+    \fill[\col] ({105-30*\i}:1.55) circle (1.7pt);
+    \fill[\col] ({105-30*\j}:1.55) circle (1.7pt);}
+ \foreach \a/\lab/\col in {90/a/hblue,30/b^{-1}/horange,-30/c/hgreen,-90/a^{-1}/hblue,-150/b/horange,150/c^{-1}/hgreen}
+  {\node[\col] at (\a:1.99) {$\lab$};}
+\end{scope}
+\end{tikzpicture}
+
+{\small The three paths and their six chords for $h=2$.}
+\end{center}
+Chords belonging to different paths always cross. Those belonging to the
+same path are nested. Thus all selected chords must come from a single
+path. The probability in the proposition is
+\[
+ 3e^{-2ht}-2e^{-3ht}.
+\]
+In fact this example gives the optimal bound in terms of the girth.
+
+\begin{thm}
+Let the graph have girth $g$ and let $w$ be a nonempty cyclically
+reduced closed walk using each of its edges at most twice. If every
+edge is used once in each direction, then
+\[
+ |\chi_t(w)|\le 3e^{-gt}-2e^{-3gt/2}
+\]
+for all $t\ge 0$. In all cases we have $|\chi_t(w)|\le 1/2$ for
+$t\ge 2\log 2/g$, independently of the length of the walk.
+\end{thm}
+
+\begin{proof}
+Assume first that each edge is used once in each direction. Consider the
+graph whose vertices are the chords, with two vertices adjacent when
+the chords cross. There is at least one crossing, since a noncrossing
+pairing has two consecutive positions paired, giving an immediate
+reversal. Discard the isolated vertices and let $n$ be the remaining
+number of chords.
+
+For a remaining chord $e$ let $N(e)$ be its set of neighbors. Look at
+the part of the walk strictly between the two traversals of $e$. This
+is a closed walk. Its edges of odd multiplicity are precisely the
+members of $N(e)$. Thus $N(e)$ is a nonempty set of edges of even
+degree at every vertex of the original graph. It contains a cycle, so
+$|N(e)|\ge g$.
+
+We can do better for the total number $n$. Choose crossing chords $e,f$.
+The sets $N(e),N(f)$ differ, since $e$ belongs to just one of them.
+Their symmetric difference is again a nonempty set of even degree at
+every vertex. Therefore
+\[
+ 2n\ge 2|N(e)\cup N(f)|
+ =|N(e)|+|N(f)|+|N(e)\triangle N(f)|\ge 3g .
+\]
+
+Give the $n$ chords independent exponential clocks of rate $1$, selecting
+each chord when its clock rings. Write $F(t)$ for the probability of no
+crossing among the chords selected by time $t$. As soon as one chord has
+been selected and no crossing has occurred, at least $g$ as yet unselected
+chords would cause a crossing. Their clocks still have rate $1$. Since
+the probability that no clock has rung is $e^{-nt}$, we obtain
+\[
+ F'(t)\le -g(F(t)-e^{-nt}),\qquad F(0)=1.
+\]
+Multiplying by $e^{gt}$ and integrating gives
+\[
+ F(t)\le e^{-gt}\left(1+g\int_0^t e^{-(n-g)s}\,ds\right)
+ \le 3e^{-gt}-2e^{-3gt/2}.
+\]
+At time $2\log 2/g$ the last expression equals $1/2$.
+
+If there are edges used just once, they form a nonempty set of even
+degree at every vertex, so there are at least $g$ of them. Replacing
+their noises by their means gives the bound $e^{-gt/2}$. Finally,
+suppose every edge occurs twice and some occur twice in the same
+direction. After deleting all opposite pairs and dividing the remaining
+counts by $2$, the directed edges left have equal incoming and outgoing
+degrees. They contain a directed cycle. We have at least $2g$ traversals
+in a single direction on their respective edges, so the product estimate
+gives $1/(2gt)$, less than $1/2$ at the indicated time and afterwards.
+\end{proof}
+
+The three paths above occur even in finite quotients of $F_2$. Let
+$h\ge 2$ and take a finite quotient $Q$ of $\mathbb Z_h*\mathbb Z_h$
+preserving all nonidentity words of length below $2h$, with generators
+$a,b$ inherited from the factors. To see existence, restrict the two
+translations on the free product to the ball of radius $2h$. For each
+translation complete its partial cycles to cycles of length $h$ using
+fresh points. Each permutation can fix the points added for the other.
+The resulting action still distinguishes the indicated words at the
+identity.
+
+Take $z$ generating $\mathbb Z_{2h}$ and in $\mathbb Z_{2h}\times Q$
+use $u=(z,a),v=(z,b)$. A nonempty reduced relation of length below
+$2h$ would be trivial in the free product, so would contain $h$
+consecutive copies of one letter. Removing them leaves a word of length
+below $h$ trivial in the free product, hence freely trivial. The original
+exponent sum would then be $\pm h$, impossible in the first factor.
+Thus the girth is $2h$, since $u^{2h}=1$. The paths $u^h,u^{-h},v^h$
+have the same endpoints and disjoint interiors by the girth. They give
+equality in the bound for all $t$ in the regular model.
+
+\section{Repeated edges}
+
+The chord calculation uses the fact that a second visit to an edge is the last one. What can we do with $3$ visits, or $10$? Let us go back to the cut equation. The linear part of this equation counts steps and the quadratic part counts pairs of visits to the same edge. The ratio of these counts will be important.
+
+Choose one orientation of each edge $e$ of a graph and put a unitary $D_e$ on it. The $D_e$ belong to a common tracial algebra and can have arbitrary relations. We use $B_e(t)D_e$ in the chosen direction and its adjoint in the other, where the free unitary Brownian motions are freely independent and free from this algebra. Write $\chi_t(w)$ for the trace of the product along a closed walk $w$. We count the two directions together in the number $n_e(w)$ of visits to $e$.
+
+\begin{thm}
+Let $h,k\ge 1$ be integers and $0<c<1$. Suppose $|\chi_0(w)|\le c$ for all nonempty cyclically reduced closed walks of length below $h$ visiting each edge at most $k$ times. Choose $0<a<1/2$ with $(k-1)c\le 1-2a$. At time
+\[
+ T=\frac{\log(1/c)}{ah}
+\]
+we have $|\chi_T(w)|\le c$ for all nonempty cyclically reduced closed walks visiting each edge at most $k$ times, regardless of length.
+\end{thm}
+
+\begin{proof}
+For a walk of length $l$ we will prove the estimate
+\[
+ |\chi_t(w)|\le b_l(t),\qquad b_l(t)=c e^{al(T-t)}
+ \qquad(0\le t\le T).
+\]
+At time zero this holds by assumption for $l<h$, and it is automatic for $l\ge h$ since $b_h(0)=1$. The point of this particular choice is that
+\[
+ b_p(t)b_q(t)\le c b_l(t)\qquad(p+q\le l).
+\]
+
+Induct on $l$. A pair of visits to the same edge $e$ gives two marks at the source of its chosen orientation. We mark before a forward traversal and after a reverse one. The marks are distinct since a coincidence would require consecutive inverse traversals. Thus the two arcs are nonempty reduced closed walks. On cyclically reducing them we obtain two shorter walks of lengths $p,q$ with $p+q\le l$. Both are still nonempty and their visit counts are bounded by $k$.
+
+The cut equation has the form
+\[
+ \chi'_t(w)=-\frac l2\chi_t(w)+F_t(w).
+\]
+By induction, each product in $F_t(w)$ has modulus at most $c b_l(t)$. The number of products is
+\[
+ \sum_e\frac{n_e(w)(n_e(w)-1)}{2}
+ \le \frac{k-1}{2}\sum_e n_e(w)=\frac{(k-1)l}{2}.
+\]
+It follows that
+\[
+ |F_t(w)|\le \left(\frac12-a\right)l b_l(t)
+ = b_l'(t)+\frac l2 b_l(t).
+\]
+Multiplying the equation by $e^{lt/2}$ and integrating proves the desired comparison, including the case $l=1$ where the sum is empty. At time $T$ all the bounds $b_l(T)$ are equal to $c$.
+\end{proof}
+
+The proof actually works for any family of nonempty cyclically reduced closed walks stable under taking the two arcs of a cut and cyclically reducing them. On such a family we need only the initial bound for its members of length below $h$, together with
+\[
+ \sum_e n_e(w)(n_e(w)-1)\le (k-1)|w|
+\]
+for each member. This allows some edges to be visited more than $k$ times.
+
+On a graph of girth $g$ we can take $h=g$, since there are no shorter walks to check. Taking $a=1/4$ and $c=1/(2k)$ gives a time $4\log(2k)/g$. For two visits the chord calculation gives a better time. For a ball of words we can estimate the number of visits itself.
+
+\begin{cor}
+Suppose $\rho:F_2\to\Gamma$ has shortest nonempty reduced relation of length $g$, and $\chi_0$ vanishes outside $\ker\rho$. For $L\ge g$ put
+\[
+ T=\frac{4\log(2L/g)}{g}.
+\]
+Then at free Brownian time $T$ we have $|\chi_T(w)|\le g/(2L)$ simultaneously for all $1\le |w|\le L$.
+\end{cor}
+
+\begin{proof}
+Nonclosed walks have trace zero. For a closed walk use the edge model on the Cayley graph and cyclically reduce. If an edge occurs $r$ times, the $r$ marks at its source divide the circle into $r$ nonempty reduced closed walks. Each has length at least $g$, giving $rg\le L$. Now take $k=[L/g]$, $a=1/4$ and $c=g/(2L)$ in the theorem.
+\end{proof}
+
+\section{Unitary matrices on the edges}
+
+Let us put actual matrices on the graph. Take a finite quotient $\Gamma$ of $F_2$, of order $d$. Place an arbitrary unitary $D_e\in U_N$ on each labeled edge, and take independent Brownian motions $B_e$ on $U_N$, starting at the identity. For $x=u,v$ form the block matrix
+\[
+ (W_x(t))_{h,h\rho(x)}=B_{(h,x)}(t)D_{(h,x)}
+ \qquad(h\in\Gamma),
+\]
+with zeros elsewhere. These are unitary matrices of size $dN$. A walk which does not close gives zero trace. For a closed walk $w$, write $Z_h(w)$ for the normalized trace of the product along the walk starting at $h$. Then
+\[
+ tr(w(W_u(t),W_v(t)))=\frac1d\sum_{h\in\Gamma} Z_h(w).
+\]
+We will estimate even the individual terms. The freedom to prescribe the $D_e$ will also let us fix most of the random matrices before making the estimate.
+
+The moment calculation goes back to the heat kernel methods of L\'evy \cite{levy}. The following is the case of two opposite occurrences per noise in the surface expansions of Park, Pfeffer, Sheffield and Yu \cite{ppsy} and Cao, Park and Sheffield \cite{cps}. We keep the original edge matrices throughout the calculation.
+
+First take a circular product of independent Brownian matrices and their adjoints with arbitrary fixed unitaries between them. Each noise occurs twice, once in each direction. Draw the corresponding chords. For a subset $S$ of the chords, cut the circle at both ends of each selected chord and reconnect crosswise, exchanging the two continuations. Write $b(S)$ for the number of resulting circles and put
+\[
+ h(S)=\frac{1+|S|-b(S)}2.
+\]
+This is the genus of the surface obtained by attaching an untwisted band to a disc at each selected pair of endpoints. Each reconnection splits a circle or joins two circles. Thus $h(S)$ counts joins, in any order. For a crossing pair we can perform those two operations first, forcing a join. For a noncrossing family we can remove an innermost chord successively, with no joins.
+
+\begin{prop}
+Select each chord independently with probability $1-e^{-t}$. The expected normalized trace of the original product is
+\[
+ E_S\left(N^{-2h(S)}\prod_{j=1}^{b(S)}tr(D_j(S))\right),
+\]
+where $D_j(S)$ is the product of the fixed matrices on the $j$-th resulting circle, in cyclic order.
+\end{prop}
+
+\begin{proof}
+Put $q=e^{-t}$. For one motion, the matrix stochastic equation gives
+\[
+ E(B_{ab}\overline B_{cd})
+ = q\delta_{ab}\delta_{cd}+\frac{1-q}{N}\delta_{ac}\delta_{bd}.
+\]
+Indeed, the derivative is the negative of the moment plus $\delta_{ac}\delta_{bd}/N$ by unitarity. The first term inserts identities at the two positions. Since the second occurrence is an adjoint, the second term interchanges the continuations and costs a factor $1/N$. Summing indices gives one ordinary trace per circle. Converting these to normalized traces and including the original normalization gives $N^{b(S)-1-|S|}$.
+\end{proof}
+
+In particular with identity decorations the answer is exactly $E_S(N^{-2h(S)})$. With arbitrary decorations its modulus is at most the probability of no selected crossing plus $1/N^2$.
+
+Take the three paths of length $h$ in section 6, with all edge matrices initially equal to $1$. The product on each path is a Brownian matrix at time $ht$, by independence of the increments. We are left with three mutually crossing chords. Selecting two or three gives genus $1$, so the expected trace is
+\[
+ F+\frac{1-F}{N^2},\qquad F=3e^{-2ht}-2e^{-3ht}.
+\]
+At the time $\log 2/h$ this gives $1/2+1/(2N^2)$. The accompanying program checks the formula for $h=2$ by going through the $64$ subsets of the six chords in the picture.
+
+We also need the case of two traversals in the same direction. By replacing a motion by its adjoint where necessary, we can take all the occurrences positive.
+
+\begin{lem}
+In a circular product with $m$ independent Brownian matrices each occurring twice positively, and arbitrary fixed unitary factors, the expected normalized trace has modulus at most
+\[
+ \frac{1}{2mt}+\frac{1+mt^2/2}{N^2}
+\]
+for every $t>0$.
+\end{lem}
+
+\begin{proof}
+Here the moment equation couples the two orders of the row indices. The drift is minus the moment, and the quadratic term is $-1/N$ times the moment with the rows exchanged. Exponentiating gives
+\[
+ E(B_{ab}B_{cd})=q\left(\cosh(t/N)\delta_{ab}\delta_{cd}
+             -\sinh(t/N)\delta_{ad}\delta_{cb}\right).
+\]
+The same circle calculation works with the two weights $q\cosh(t/N)$ and $-qN\sinh(t/N)$ in place of $q,1-q$. The sum of their absolute values is at most $1$, by comparison of the power series with $qe^t$. Thus all crossing selections together cost at most $1/N^2$.
+
+For a free motion the two weights are $q,-qt$, since its first two moments are $e^{-t/2},q(1-t)$ by the cut formula. Indeed expanding each occurrence into its mean and centered part gives just the noncrossing selections, splitting the trace at every centered pair by freeness. The sum of the absolute changes of the two weights is at most
+\[
+ q\,\frac{e^t-1-t}{N^2}\le\frac{t^2}{2N^2}
+\]
+by comparing the terms of degree at least $2$. Changing one pair at a time gives total error at most $mt^2/(2N^2)$. The free product estimate now gives the first term.
+\end{proof}
+
+\section{A simultaneous estimate}
+
+At girth $g$ we would like to run the motions for time close to $2\log 2/g$. A walk may have length comparable to the order of the quotient. The idea is to keep only $O(g)$ random edges for each walk and condition on all the others.
+
+\begin{lem}
+Suppose every edge of a nonempty cyclically reduced closed walk is used twice, in opposite directions. For $t=\beta/g$, $\beta>2\log 2$, we can retain at most $Cg$ chords so that
+\[
+ P(\text{some retained crossing pair is selected})\ge 1/2+c_\beta
+\]
+when each retained chord is selected independently with probability $1-e^{-t}$. Here $C$ is absolute and $c_\beta>0$ depends only on $\beta$.
+\end{lem}
+
+\begin{proof}
+Discard isolated vertices of the crossing graph. Recall that the remaining graph is nonempty, has minimum degree at least $g$, and the probability of no selected crossing on the whole graph is at most $3e^{-\beta}-2e^{-3\beta/2}<1/2$.
+
+We first look at any chord diagram of minimum degree at least $a\ge 1$. Cut the circle open away from the endpoints and view the chords as intervals. Put $k=\lceil a/4\rceil$. Take a shortest interval $I$ containing $k$ whole chords whose interiors cover a common point $z$. Such a family exists since at least half the neighbors of any chord cover the same endpoint of that chord. Among chords wholly inside $I$ the depth of overlap is at most $k$. Otherwise we could drop the leftmost of $k+1$ overlapping chords and shorten $I$.
+
+Each of the chosen $k$ chords meets at most $2(k-1)$ other whole chords in a crossing, by counting at its two endpoints. It therefore crosses at least $a/2$ chords having just one endpoint in $I$. Among these latter chords for the whole interval $I$, retain those with the $\lceil a/2\rceil$ nearest interior endpoints on each side of $z$, or all available if fewer. Choose $z$ away from the endpoints. Every chosen chord contains $z$, so it still crosses at least $a/2$ retained chords. Including the chosen family, we have used at most $3a$ chords. By first selecting among the chosen family and then testing the neighbors of one selected member, we obtain a crossing with probability at least
+\[
+ (1-e^{-at/4})(1-e^{-at/2}).
+\]
+
+Put $a=\lceil g/8\rceil$. Whenever the remaining graph contains an induced subgraph of minimum degree at least $a$, take such a family of at most $3a$ chords and remove it, keeping it for our estimate. The displayed probability is bounded below by an absolute positive constant. The families are disjoint, so after an absolute number of steps we reach probability at least $3/4$.
+
+If the procedure stops earlier, the remaining $r$ vertices span at most $(a-1)r$ edges, by deleting vertices of degree below $a$ successively. Hence at least $r/4$ vertices have remaining degree at most $g/3$. Each of these has at least $2g/3$ neighbors already retained. If $r\ge 8g$, add $2g$ such vertices and test them first. The probability of a crossing is at least
+\[
+ (1-e^{-2\beta})(1-e^{-2\beta/3})>1/2.
+\]
+If $r<8g$, retain the whole graph and use the initial estimate.
+\end{proof}
+
+We can now perturb both generators and control all these walks at once. The matrix size in the statement is the size of one block.
+
+\begin{thm}
+Let $\Gamma$ have order $d$ and girth $g$. Take $\beta>2\log 2$, $t=\beta/g$ and $N\ge C_\beta\sqrt d$. With probability at least $1-e^{-c_\beta N^2}$ we have
+\[
+ \max_{x=u,v}\|W_x(t)-W_x(0)\|_2\le\sqrt{2t},
+ \qquad |Z_h(w)|\le 1/2
+\]
+for every starting vertex $h$ and every nonempty cyclically reduced closed walk $w$ using each labeled edge at most twice, counting both directions together. The constants are independent of the initial decorations.
+\end{thm}
+
+\begin{proof}
+Fix a walk and a start. If any edge occurs once, there are at least $g$ such edges by the cycle modulo $2$. Keep $g$ of them random and fix all others. The conditional mean has modulus at most $e^{-\beta/2}$. If every edge occurs twice and some occur twice in the same direction, these latter edges carry a nonzero circulation, so there are at least $g$ of them. Keep $g$ of these. The positive pair estimate gives $1/(2\beta)+O_\beta(N^{-2})$. In the remaining case use the preceding lemma and the genus formula. Thus in all cases we retain at most $Cg$ noises and the conditional mean has modulus at most $1/2-\delta_\beta$ for some $\delta_\beta>0$ and all sufficiently large $N$.
+
+For completeness, in the product metric given by $N Tr(H^2)$ on each Hermitian direction, a function of Lipschitz constant $L$ on the unitary groups satisfies
+\[
+ P(|f-E(f)|>b)\le 4\exp(-b^2/(4tL^2)).
+\]
+Indeed the conditional mean of the final value at time $s$ is obtained by averaging over future unitary increments. These act by isometries, so each real component still has gradient bounded by $L$. Its martingale has quadratic variation at most $tL^2$, giving the estimate by the exponential martingale inequality.
+
+For a normalized trace each occurrence costs at most $1/N$ in this metric by Cauchy-Schwarz, so $L^2\le 4Cg/N^2$ conditionally. Taking $b=\delta_\beta$ gives an exponentially small bound in $N^2$ which survives removal of the conditioning. There are at most $2d\cdot 3^{4d}$ choices, since the graph has $2d$ labeled edges. Finally $tr(W_x(t)W_x(0)^*)$ averages $d$ normalized traces of mean $e^{-t/2}$, so $L^2\le 1/(dN^2)$. A deviation at most $t/2$ gives the asserted displacement. Since $g\le d$ by the order of a generator, its failure probability is also exponentially small in $N^2$. A union bound finishes the proof.
+\end{proof}
+
+\section{Normalizers of a subfactor}
+
+There is a useful way to state the product estimate when one keeps a subalgebra fixed. Let $A\subset M$ be finite tracial von Neumann algebras with trace preserving expectation $E_A$. Take an auxiliary tracial algebra $B$ generated by freely independent unitary Brownian motions $B_i$. Put
+\[
+ P=M*_A(A\bar\otimes B),
+\]
+with expectation $id\otimes\tau_B$ on the second factor. We write $E_A,E_M$ also for the trace preserving expectations from $P$ onto $A,M$. Recall that in this product, alternating factors from the two algebras with expectation zero onto $A$ have product of expectation zero onto $A$. For freeness with amalgamation see Nica, Shlyakhtenko and Speicher \cite{nss}.
+
+\begin{thm}
+For $D_1,\ldots,D_m\in\mathcal U(M)$ and arbitrary indices $i_1,\ldots,i_m$ we have
+\[
+ \left\|E_M\big(B_{i_1}(t)D_1\ldots B_{i_m}(t)D_m\big)\right\|_1
+ \le \frac{1}{mt}
+\]
+at every $t>0$, with $\|Y\|_1=\tau(|Y|)$.
+\end{thm}
+
+\begin{proof}
+We explain two changes to the matrix argument. The block algebra, now possibly infinite dimensional, and its expectation become
+\[
+ \bigoplus_j p_j M_m(A)p_j,\qquad
+ E(Y)=\sum_j p_j(id\otimes E_A)(Y)p_j.
+\]
+We first verify the resolvent equation in this setting. Given the past up to time $s$, write $C_i=B_i(s+b)B_i(s)^*$ for a fresh increment of duration $b>0$. Put $Y_i=C_i-e^{-b/2}$. These centered increments satisfy
+\[
+ \|Y_i\|=O(\sqrt b),\qquad
+ \tau_B(Y_iY_j)=-\delta_{ij}be^{-b}.
+\]
+The first estimate follows from the support formula for free unitary Brownian motion recalled by Collins, Dahlqvist and Kemp \cite{cdk}. The second follows from the first two moments. The fresh increments are free over $A$ from the algebra of the past, including $M$. Indeed they are free from the old increments in $B$. To see the assertion in $P$, expand centered past elements into reduced alternating products from $M$ and the old noise algebra over $A$. Between successive centered $M$ factors, a run containing a fresh centered increment has zero expectation by scalar freeness in $B$. Runs consisting only of an old centered noise already have expectation zero. The defining rule for the amalgamated product applies, and bounded approximation gives the assertion for the generated algebra.
+
+Consequently, for a past element $F$,
+\[
+ E_{\rm past}(Y_i F Y_j)=-\delta_{ij}be^{-b}E_A(F).
+\]
+Indeed the centered part of $F$ gives zero by freeness over $A$, and the expectation part commutes with the noises. On putting $Y=\sum p_i\otimes Y_i$ this becomes $E_{\rm past}(Y F Y)=-be^{-b}E(F)$ for past matrices, with the expectation on the left acting entrywise.
+
+For a block parameter $d$ of norm below $1$ set $R=(1-dX_s)^{-1}$, with $X_s$ the colored unitary times the initial matrix as before. In the resolvent at $s+b$ substitute $X_{s+b}=(e^{-b/2}+Y)X_s$. The terms beyond degree two in the increment are $O(b^{3/2})$ in norm on each smaller ball. Taking expectations gives
+\[
+ \partial_s E(R)=-\tfrac12 E(RdX_sR)-E(RdE(X_sRd)X_sR).
+\]
+Here the right derivative is continuous by norm continuity. Thus the same differential equation and the same exponential formula hold.
+
+The second change concerns the map $T$ in the trace inequality. Here $Re\,H\ge (1-|z|)/(1+|z|)$ by the resolvent identity, so the weight is invertible. The integral formula defines a bounded map on $L^2$ of the block algebra since the resolvents are uniformly bounded for fixed $|z|<1$ and the expectation contracts $L^2$. Both $T$ and its Hilbert space adjoint still contract the norm $\|Y\|_{Re\,H}$ on bounded elements, by the positive two by two matrix calculation and trace symmetry. Hence
+\[
+ \|(T^*T)^jY\|_2\le \|Re\,H\|\,\|Y\|_{Re\,H}
+\]
+for every $j$ and every bounded $Y$. By the spectral theorem the spectral projection of $T^*T$ on $(1,\infty)$ annihilates this dense set and must vanish. This gives the Hilbert space contraction we used before.
+
+Applying the coefficient calculation to the cyclic matrix now gives the same scalar trace bound in $P$. Replace $D_m$ by $D_m F$ for an arbitrary unitary $F\in M$ and take the supremum. By polar decomposition this gives the stated $L^1$ estimate.
+\end{proof}
+
+The choice of norm matters even when $A=\mathbb C$. With a single motion, centering the two copies gives
+\[
+ E_M(B_t D B_t)=e^{-t}(D-t\tau(D)1).
+\]
+At $t=1$ take $D=diag(-1,1,1,1)$ with normalized trace $1/2$. The operator norm is $3/(2e)>1/2$. We next give a setting where the operator norm of the expectation onto the smaller algebra can be computed exactly.
+
+Suppose that $A\subset M$ is an irreducible inclusion of finite factors, so that $A'\cap M=\mathbb C$. Take two unitaries $U,V\in M$ normalizing $A$. We would like to perturb them while keeping their action on $A$ unchanged. Take two motions $B_u,B_v$ in the construction above and set
+\[
+ U_t=B_u(t)U,\qquad V_t=B_v(t)V .
+\]
+Since both noises commute with $A$, we have $U_t a U_t^*=UaU^*$ and $V_t a V_t^*=VaV^*$ for every $a\in A$. The inclusion $A\subset P$ need no longer be irreducible, and $P$ need not be hyperfinite even when $M$ is.
+
+Write $\Gamma$ for the group generated by the classes of $U,V$ in the quotient of the unitary normalizer of $A$ in $M$ by $\mathcal U(A)$. Let $\rho:F_2\to\Gamma$ be the resulting map. For a walk $w$ starting at $1$ in the Cayley graph, let $c_t(w)$ be the scalar trace of its product of free edge noises, using the adjoint for a reverse traversal. All edge motions start at $1$.
+
+\begin{thm}
+Writing $W_t=w(U_t,V_t)$, we have
+\[
+ E_M(W_t)=c_t(w)W_0,\qquad
+ E_A(W_t)=
+ \begin{cases}
+ c_t(w)W_0&\rho(w)=1,\\
+ 0&\rho(w)\ne 1
+ \end{cases}
+\]
+for every word $w$ and all $t\ge 0$.
+\end{thm}
+
+\begin{proof}
+First, any unitary normalizer $D\in M$ outside $A$ has $E_A(D)=0$. Indeed, setting $\alpha(a)=DaD^*$, we have
+\[
+ E_A(D)a=\alpha(a)E_A(D).
+\]
+Thus $D^*E_A(D)$ belongs to $A'\cap M$ and is scalar. A nonzero scalar would give $D\in A$.
+
+Choose a unitary representative $D_h$ of each $h\in\Gamma$. For the edge $(h,x)$ with $x=u,v$ put
+\[
+ C_{hx}(t)=D_h B_x(t)D_h^* .
+\]
+This is independent of the chosen representative because $B_x(t)$ commutes with $A$. Moving all the original letters to the right in $W_t$ now gives the product of these edge noises followed by $W_0$. For a forward step the conjugating product is the prefix before the letter. For a reverse step it includes the inverse letter, giving the source of the forward edge as required.
+
+To check freeness, take a product of centered elements from successively different edge algebras. Group consecutive terms with the same $h$. Each such run gives $D_h b D_h^*$ with $\tau_B(b)=0$, by freeness of the two motions in $B$. Between two runs we have $D_h^*D_k$ with $h\ne k$, hence with expectation zero onto $A$. The resulting product
+\[
+ D_{h_1}b_1(D_{h_1}^*D_{h_2})b_2\ldots
+ (D_{h_{r-1}}^*D_{h_r})b_rD_{h_r}^*
+\]
+has expectation zero onto $M$. Indeed, after testing against an arbitrary element of $M$ and rotating the trace, split the last $M$ factor into its expectation onto $A$ and its centered part. Absorb the former into a neighboring $b_j$ and use freeness over $A$ in both terms.
+
+Thus the edge noises are free, and by expanding products into centered terms their expectation onto $M$ is their scalar trace times $1$. This proves the first formula. Applying $E_A$ gives the second one by our observation about normalizers.
+\end{proof}
+
+For example, suppose $\Gamma=\mathbb Z_p\times\mathbb Z_q$ with the usual generators. The two coordinate loops give
+\[
+ E_A([U_t^p,V_t^q])=
+ \big(e^{-pt}+e^{-qt}-e^{-(p+q)t}\big)[U^p,V^q].
+\]
+The commutator on the right can be a unitary in $A$ different from $1$. To see this, take an outer action of $\Gamma$ on a finite factor $N$, with implementing unitaries $s,r$ for the two generators in the crossed product. The inclusion
+\[
+ A=M_2(\mathbb C)\bar\otimes N\subset M=M_2(\mathbb C)\bar\otimes(N\rtimes\Gamma)
+\]
+is irreducible. Indeed, a Fourier coefficient of an element commuting with $N$ intertwines the corresponding automorphism with the identity, so it vanishes off the identity by outerness. Choose unitaries $D,F\in U_2$ with $D^p,F^q$ noncommuting, by taking roots of two noncommuting matrices. Then $U=D\otimes s$, $V=F\otimes r$ give
+\[
+ [U^p,V^q]=[D^p,F^q]\otimes 1\ne 1 .
+\]
+Thus taking the expectation onto $A$ retains information which is lost on taking the scalar trace.
+
+Suppose now that the Cayley graph has finite girth $g$. For every nonempty cyclically reduced closed walk using each edge at most twice we obtain the operator norm bound
+\[
+ \|E_A(w(U_t,V_t))\|=|c_t(w)|\le \frac12
+ \qquad\left(t\ge\frac{2\log 2}{g}\right).
+\]
+This time is sharp, since on a shortest relation the norm is exactly $e^{-gt/2}$.
+
+What if we allow all words? For an infinite quotient the commutator calculation gives a gap in the possible distances to the unitary group of the subfactor.
+
+\begin{prop}
+Suppose that the group $\Gamma$ of normalizer classes generated by $U,V$ is infinite. Put
+\[
+ \delta_t=\inf_{w\ne 1,\ D\in\mathcal U(A)}\|w(U_t,V_t)-D\|_2.
+\]
+Then either $\delta_t=0$ or $\delta_t\ge\sqrt{3-\sqrt5}$. For finite girth $g$ we have $\delta_t=0$ whenever $0\le t<2\log(\varphi)/g$, with $\varphi=(1+\sqrt5)/2$.
+\end{prop}
+
+\begin{proof}
+Let $\chi_t$ be the free Brownian perturbation of the regular character of $\Gamma$ pulled back to $F_2$. For $D\in\mathcal U(A)$ we have
+\[
+ \|W_t-D\|_2^2=2-2Re\,\tau(E_A(W_t)D^*).
+\]
+On a closed walk $E_A(W_t)=c_t(w)W_0$ with $W_0\in\mathcal U(A)$. Taking $D$ to be a suitable scalar multiple of $W_0$ gives the minimum $2-2|c_t(w)|=2-2|\chi_t(w)|$. On a nonclosed walk $E_A(W_t)=0$ and $\chi_t(w)=0$, giving the same formula. Thus $\delta_t^2=2-2\sup_{w\ne 1}|\chi_t(w)|$. The alternative for infinite quotients in section 5 gives the result.
+\end{proof}
+
+\section{Taking absolute values}
+
+How much do we lose by taking absolute values in the cut formula?
+Write a cyclically reduced word $w$ on a circle. For each pair of occurrences
+of the same generator, in either direction, cut just before a positive
+letter and just after a negative letter. Calling the two arcs $a,b$, put
+\[
+ S_\chi(w)=\sum_{\rm cuts}|\chi(a)\chi(b)|.
+\]
+Recall that a character is a normalized central positive definite function. For the regular character, equal to zero off the identity, this sum vanishes. Indeed both arcs are nonempty,
+since the only way our two cuts could coincide would be to have two
+adjacent inverse letters. For every other character the sum can grow faster
+than the length, even if we keep only pairs with opposite signs.
+
+\begin{thm}
+For any nonregular character $\chi$ of $F_2=\langle u,v\rangle$ there are
+cyclically reduced words $w$ of arbitrarily large length $l$ satisfying
+\[
+ S_\chi(w)\ge c l\log l
+\]
+for some constant $c>0$ depending only on $\chi$.
+\end{thm}
+
+\begin{proof}
+Choose $x\ne 1$ with $\chi(x)\ne 0$. In the tracial representation
+$\chi(g)=\tau(\pi(g))$ let $Z$ be the conditional expectation of $\pi(x)$
+onto the center of the von Neumann algebra generated by $\pi(F_2)$. Put
+\[
+ d=\tau(|Z|^4)>0,\qquad 0<\varepsilon<d/6.
+\]
+We can choose a random conjugate $r$ of $x$, with finite support, so that $\|E(\pi(r))-Z\|_2<\varepsilon$. Indeed, the element of least norm in the closed convex hull of the conjugates
+in $L^2$ is fixed by conjugation, by uniqueness. It belongs to the algebra
+since the approximating convex combinations are contractions. Thus it is
+central, and its projection onto the center is $Z$, as for each conjugate.
+
+We can also arrange that $r$ starts with $u$ and ends with $u^{-1}$.
+Simply conjugate the whole family by $u^N v^N$, with $N$ larger than all
+the word lengths. The two runs of $v$ cannot disappear unless the word
+between them is a power of $v$. In this case the conjugate is
+$u^N v^k u^{-N}$ with $k\ne 0$, which also has the required ends.
+This leaves the error unchanged since $Z$ is central.
+
+Take two further independent random conjugates $r_1,r_2$ of $x,x^{-1}$
+respectively, independent also of $r$. Approximate $Z,Z^*$ as above,
+making $r_1$ start and end with $u,u^{-1}$ and $r_2$ with $v,v^{-1}$.
+The product $r_1r_2$ is reduced and
+\[
+ \|E(\pi(r_1r_2))-ZZ^*\|_2
+ =\|(E(\pi(r_1)))(E(\pi(r_2)))-ZZ^*\|_2<2\varepsilon.
+\]
+Conjugate this whole family once more, interchanging $u,v$ in the above
+construction. The resulting word $s$ starts with $v$, ends with $v^{-1}$
+and still satisfies
+\[
+ \|E(\pi(s))-ZZ^*\|_2<2\varepsilon.
+\]
+
+Starting with $w_0=uv^{-1}$, form successively
+\[
+ w_{n+1}=w_n r w_n^{-1}s.
+\]
+At each step we will choose the two words $r,s$ from the fixed finite
+families above. Since $w_n$ begins with $u$ and ends with $v^{-1}$, all
+joins are reduced, including the last with the first.
+
+Mark each letter of $w_n$ together with its inverse in $w_n^{-1}$. To
+see what the corresponding cut does, write
+\[
+ w_n=p g q,\qquad w_{n+1}=p g q r q^{-1}g^{-1}p^{-1}s.
+\]
+For $g=u,v$ the arc containing $r$ is $g q r q^{-1}g^{-1}$, and for
+$g=u^{-1},v^{-1}$ it is $q r q^{-1}$. In both cases this distinguished
+arc is conjugate to $x$.
+
+Keep also all previously marked pairs inside both copies, together with
+their distinguished arcs. These arcs are inverted in the second copy,
+since inversion interchanges cutting before a positive letter and after
+a negative one. With $l_n=|w_n|$ and $D_n$ the number of marked pairs,
+we have
+\[
+ l_{n+1}=2l_n+O(1),\qquad D_{n+1}=2D_n+l_n,\qquad D_0=0.
+\]
+Thus $l_n$ is comparable to $2^n$. Dividing the second recursion by $2^{n+1}$ and summing gives $D_n$ comparable to $n2^n$.
+
+Fix $w_n$. For each of its $D_n$ marked pairs choose the copy in $w_{n+1}$
+whose distinguished arc $a$ is conjugate to $x$. For each
+of these, average the complementary arc $b$ over the new choices of $r,s$.
+Both occur once in $b$. Replacing their matrices in the trace by $Z,ZZ^*$
+costs at most $3\varepsilon$ by independence and Cauchy-Schwarz. These
+central factors can be pulled together. What remains is $w_n w_n^{-1}$
+with $a$ removed, hence a conjugate of $a^{-1}$. Consequently
+\[
+ \left|E(\chi(b))-\tau(Z^2 Z^*\pi(a)^*)\right|\le 3\varepsilon.
+\]
+Here is the reason for using two conjugates in $s$. The conditional
+expectation of $\pi(a)^*$ onto the center is $Z^*$, giving
+\[
+ \tau(Z^2 Z^*\pi(a)^*)=\tau(Z^2 (Z^*)^2)=\tau(|Z|^4)=d.
+\]
+Thus $E(|\chi(b)|)\ge d/2$. Summing over the chosen cuts gives
+\[
+ E(S_\chi(w_{n+1}))\ge D_n |\chi(x)|d/2.
+\]
+Choose $r,s$ at this step to attain at least this average. Since $D_n$
+is comparable to $l_{n+1}\log l_{n+1}$, this proves the result.
+\end{proof}
+
+\section{The iteration problem}
+
+Let us see what survives when we keep the signs. For matrices use $\overline D$ for entrywise conjugation and the normalized trace on tensor products. In a cyclically reduced word let $P_i$ be the product of the letters preceding the marked cut at position $i$, evaluated at the starting pair. Thus for an inverse letter we include that letter in the product.
+
+\begin{prop}
+Suppose $w(U,V)=1$. For $x=u,v$ put
+\[
+ D_x=\sum_{i\text{ over }x}\sigma_i P_i\otimes\overline P_i ,
+\]
+where the sum includes both signs. The free Brownian trace has initial derivative
+\[
+ \chi'_0(w)=-\frac12\big(\|D_u\|_2^2+\|D_v\|_2^2\big)
+\]
+for any starting matrix pair satisfying the relation.
+\end{prop}
+
+\begin{proof}
+The two arcs give inverse matrices up to cyclic rotation, and the product of their traces is $|tr(P_i^*P_j)|^2$. Expanding the two squares gives these terms twice with their signs. The diagonal terms supply the length of the word.
+\end{proof}
+
+In a regular quotient model this simply counts net traversals. If $n_e^+,n_e^-$ denote the two counts on a labeled edge, the result is
+\[
+ \chi'_0(w)=-\frac12\sum_e(n_e^+-n_e^-)^2.
+\]
+Indeed, distinct translations are orthogonal. A shortest relation has slope $-|w|/2$, while a commutator of two closed walks has slope zero.
+
+Even for a shortest relation the signs can make a large difference. For instance, take any finite quotient of large girth in which a shortest relation $w$ has exponent sums zero in both generators. Such quotients are easy to arrange. Start with a finite quotient of large girth, using residual finiteness of $F_2$, and write $a$ for the order of the image of $u$. Take the image of $F_2$ in its product with $\mathbb Z_M^2$, using abelianization modulo $M>2a+2$ on the second factor. The relation $[u^a,v]$ survives, so the shortest relation has length $l<M$ and both exponent sums zero.
+
+Use the regular representation of this new quotient together with an equal dimension of trivial representation. Every shorter nonempty reduced word has trace $1/2$, and every cut of $w$ has product $1/4$. There are at least $l^2/8$ opposite-sign pairs. Their number exceeds the number of equal-sign pairs by exactly $l/2$, as we see by counting separately in each generator. Consequently
+\[
+ \chi'_0(w)=-\frac l2+\frac14\frac l2=-\frac{3l}{8}.
+\]
+The difference of the two quadratic sums is only linear in the length.
+
+For a commutator of powers we can say more. The vanishing slope seen on the finite torus came from having shorter relations. How much does it help if all shorter words are separated from the identity?
+
+\begin{prop}
+Suppose $p,q\ge 2$ and $[U^p,V^q]=1$ for a matrix pair. If both $[u,v^q]$ and $[u^p,v]$ have initial traces of real part at most $1-\delta$, with $\delta>0$, then
+\[
+ -\chi'_0([u^p,v^q])\ge \frac{\delta^2}{8}(p+q)
+\]
+for the free Brownian perturbation of this pair.
+\end{prop}
+
+\begin{proof}
+Put $B=V^q$ and diagonalize $U$ with eigenvalues $z_i$. Since $B$ commutes with $U^p$, the two runs of $u$ give
+\[
+ D_u=(1-B\otimes\overline B)\sum_{j=0}^{p-1}(U\otimes\overline U)^j.
+\]
+Write $b_i=B_{ii}$ and $a_i=1-|b_i|^2$. The squared norm is
+\[
+ \|D_u\|_2^2=\frac{1}{N^2}\sum_{i,k}
+ \left|\sum_{j=0}^{p-1}(z_i\bar z_k)^j\right|^2
+ (2-2Re(b_i\bar b_k)).
+\]
+The last factor is at least $a_i+a_k$, hence at least $a_i a_k$. Expanding the square now gives
+\[
+ \|D_u\|_2^2\ge
+ \sum_{|r|<p}(p-|r|)\left|\frac{1}{N}\sum_i a_i z_i^r\right|^2
+ \ge p\left(\frac1N\sum_i a_i\right)^2 .
+\]
+On the other hand
+\[
+ 2\delta\le\|UB-BU\|_2^2
+ =\frac1N\sum_{i,k}|z_i-z_k|^2 |B_{ik}|^2
+ \le \frac4N\sum_i a_i .
+\]
+Thus $\|D_u\|_2^2\ge p\delta^2/4$. The same calculation with the two generators interchanged gives $\|D_v\|_2^2\ge q\delta^2/4$, and the derivative formula finishes the proof.
+\end{proof}
+
+There is an additional difficulty with approximate relations. Take a starting unitary of spectral distribution $(1-a)\mu_n+a\delta_{\exp(\pi i/n)}$, where $\mu_n$ is uniform on the $n$-th roots of unity and $0<a<1/2$. For $1\le j<n$ the $j$-th moment is $a e^{\pi i j/n}$ and the $n$-th is $1-2a$. Thus
+\[
+ \chi'_0(u^n)=-\frac n2(1-2a)+\frac{n(n-1)}2a^2.
+\]
+For $a=2/\sqrt n$ and large $n$ the trace starts close to $1$ and initially increases. Yet at time $2/n$ its modulus is at most $1/2$. This is one reason to look for estimates on a whole interval of time.
+
+There is also a simple limit to what one perturbation can do. For any fixed matrix pair $U,V$, choose $a$ so that $U^a,V^a$ are both within $1/8$ of $1$ in operator norm, by compactness. By norm continuity of free unitary Brownian motion at zero, recalled in Collins, Dahlqvist and Kemp \cite{cdk}, the two perturbed powers are still within $1/4$ of $1$ for all sufficiently small times. Put
+\[
+ x_0=u^a,\quad y_0=v^a,\qquad
+ x_{j+1}=[x_j,y_j],\quad y_{j+1}=[x_j^{-1},y_j^{-1}].
+\]
+The initial letters of $x_j,x_j^{-1},y_j,y_j^{-1}$ are always distinct, since the recursion simply permutes them. Thus these are reduced words of length $4^ja$. For unitaries $A,B$ we have
+\[
+ \|[A,B]-1\|=\|AB-BA\|\le 2\|A-1\|\|B-1\|.
+\]
+The two errors therefore go to zero uniformly throughout this small time interval. An estimate for all words must take account of the starting pair and the scale at which the first relations occur.
+
+Finally, suppose that we have matrix sizes $N_j$ dividing $N_{j+1}$ and pairs $U_j,V_j$ with
+\[
+ \sum_j\max\{\|U_{j+1}-U_j\otimes 1\|_2,\|V_{j+1}-V_j\otimes 1\|_2\}<\infty .
+\]
+We can put the matrices in $R$ by the indicated inclusions. The pairs converge in $2$-norm to unitaries and each fixed word converges by telescoping. Thus it would suffice to have, for some $c<1$ and $L_j\to\infty$,
+\[
+ \max_{1\le |w|\le L_j}|tr(w(U_j,V_j))|\le c.
+\]
+Conversely, from a solution in $R$ we can approximate the pair by unitaries in increasing matrix algebras with summable errors as small as we wish. Indeed the trace preserving expectations converge in $2$-norm, and replacing each contraction by a unitary from its polar decomposition still gives convergence. For error $\varepsilon_j$ per generator the trace error on the ball is at most $L_j\varepsilon_j$. This gives the stated matrix condition with a little slack in $c$.
+
+What if we try to use the finite matrix estimate at every step? The bound $1/(4L_j)$ would make every fixed nonidentity trace vanish in the limit. The limit would then generate $L(F_2)$ inside $R$, impossible by injectivity and the existence of a trace preserving conditional expectation. See Connes \cite{con}.
+
+We now give an instance where this iteration can be carried out. Draw a word as a walk on $\mathbb Z^2$ with $u,v$ the two positive steps. A word which does not close is easy to separate by scalar phases. Among the closed walks we allow an arbitrary number of crossings and an arbitrary length. We bound the number of visits to a given edge, counting both directions. In particular commutators of arbitrarily long disjoint loops are allowed if each loop is simple and $k\ge 2$.
+
+\begin{thm}
+Let $k\ge 1$, $0<c\le 1/(2k)$ and $h\ge 1$ be given, with $k,h$ integers. Suppose $U,V$ are unitary matrices with
+\[
+ |tr(w(U,V))|\le c
+\]
+for every nonempty cyclically reduced closed lattice walk of length below $h$ using each edge at most $k$ times. In $R$ we can find unitaries $U',V'$ satisfying the same bound at every length, with trace zero on all nonclosed walks. Moreover
+\[
+ \max\{\|U'-Uz\|_2,\|V'-Vz'\|_2\}
+ \le C\sqrt{\frac{\log(1/c)}{h}}
+\]
+for an absolute constant $C$, where $z,z'$ are independent uniform scalar phases in a tensor factor commuting with the initial matrices.
+\end{thm}
+
+\begin{proof}
+Put $h_j=2^jh$. Work on the finite grids
+\[
+ \Gamma_j=\mathbb Z_{m_j}^2,
+ \qquad m_j>2h_{j+1},\qquad m_j\mid m_{j+1}.
+\]
+The two shifts have unitary matrices on their edges as in the finite graph model. We start on $\Gamma_0$ with constant horizontal and vertical matrices $U,V$. For words of length below $h_{j+1}$, the grid and the plane give the same closing condition and the same edge repetitions. Indeed two different vertices reached along this walk have coordinate differences smaller than $m_j$.
+
+At the beginning of stage $j$ assume that at \emph{each} starting vertex the prescribed traces of lengths below $h_j$ have modulus at most $c$. Apply the comparison for repeated edges with $a=1/4$. At time
+\[
+ T_j=\frac{4\log(1/c)}{h_j}
+\]
+the free edge model gives the bound $c$ at all lengths for the specified walks. Run it for a further time $T_j$. On the finite list of walks of length below $h_{j+1}$ the maximum $b$ of the absolute traces stays at most $c$ and satisfies
+\[
+ D^+ b\le -b/4 .
+\]
+Indeed at a maximizing walk of length $l$ the cut equation gives $-lb/2+(k-1)lb^2/2\le-lb/4$ whenever $0<b\le c$. Both arcs after cyclic reduction are in the list. At zero the whole system stays zero, and an empty list needs no estimate. This gives strict room for approximation.
+
+Amplify the finitely many old matrices by the same identity and use independent Brownian matrices on the edges for time $2T_j$. By joint convergence to the free edge model we can choose a size and a realization for which every required trace has modulus at most $c$. We may at the same time require that each edge matrix move by at most $2\sqrt{T_j}$ in normalized $2$-norm, since the limiting squared displacement is $2(1-e^{-T_j})\le 2T_j$. The same bound holds for the two block matrices.
+
+To pass to $\Gamma_{j+1}$, tile it by copies of $\Gamma_j$, repeating the edge matrices periodically. Compare with the direct sum of the old shifts on the tiles. In each direction just one row of blocks out of $m_j$ now points to a different tile. Thus the extra cost per generator is at most
+\[
+ \sqrt{2/m_j}.
+\]
+Every product along a short closed walk is still the old product at its projected vertex. This is why we needed estimates at every starting vertex.
+
+Order the bases tile by tile, so that each unchanged direct sum is the old pair amplified by an identity, up to the canonical permutation of tensor factors. The total movement per generator is bounded by
+\[
+ \sum_{j\ge 0}\left(2\sqrt{T_j}+\sqrt{2/m_j}\right)
+ \le C_0\sqrt{\frac{\log(1/c)}{h}} .
+\]
+The limit in $R$ has the required traces, since every fixed walk is eventually tested and every nonclosed walk eventually has zero diagonal blocks.
+
+Finally the initial grid shifts are simultaneously diagonalized by the finite Fourier transform. Their joint distribution is uniform on the pairs of $m_0$-th roots of unity. Multiplying each by a further independent uniform phase on an arc of length $2\pi/m_0$ in an extra diffuse tensor factor gives the two uniform circle coordinates, at additional cost at most $2\pi/m_0$ per generator.
+\end{proof}
+
+The point of the construction is the estimate relative to the old pair. It allows us to keep traces already present there up to the error dictated by the displacement and the length of the word. There is a simpler way to separate this class if we are free to choose a completely different pair.
+
+Indeed, put $H=\ker(F_2\to\mathbb Z^2)$ and let $H^{(j)}$ be its derived series, starting at $H^{(0)}=H$. Each nonempty cyclically reduced word in $H^{(j)}$ uses some lattice edge at least $2^j$ times. For $j=0$ this is immediate. For the induction, lift the walk to the Cayley graph of $F_2/H^{(j-1)}$. Its signed traversal count on every lifted edge is zero, since it is a product of commutators of closed walks there. A shortest nonempty closed segment of this lifted walk is a simple cycle. Its projection is a nonempty cyclically reduced word in $H^{(j-1)}$, so it uses some lattice edge at least $2^{j-1}$ times, on distinct lifted edges. Each is used at least twice in the full walk. This proves the claim. For $2^j>k$ the regular representation of the solvable group $F_2/H^{(j)}$ therefore gives trace zero on the whole class. Its group algebra embeds in $R$ by amenability and hyperfiniteness.
+
+Where does the restriction enter? With $l$ steps we used at most $(k-1)l/2$ products of two traces. A bound on the number of visits independent of the length makes this linear in $l$. Take two unit squares meeting at a single corner, and let $a,b$ go around them from that corner. The walks $[a^n,b^n]$ are cyclically reduced and use each of their eight edges $2n$ times. The construction gives no single positive gap for all such words. This is the remaining difficulty in applying it to Popa's problem.
+
+\phantomsection\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{99}
+\small\setlength{\itemsep}{4.5pt}\setlength{\parsep}{0pt}
+\bibitem{at} V. Alekseev and A. Thom, Maximal discrete subgroups in unitary groups of operator algebras, \emph{SIGMA} \textbf{18} (2022), 052, 1-7.
+\bibitem{bstv} S.T. Belinschi, R. Speicher, J. Treilhard and C. Vargas, Operator-valued free multiplicative convolution: analytic subordination theory and applications to random matrix theory, \emph{Int. Math. Res. Not.} \textbf{2015} (2015), 5933-5958.
+\bibitem{biane} P. Biane, Free Brownian motion, free stochastic calculus and random matrices, \emph{Fields Inst. Commun.} \textbf{12} (1997), 1-19.
+\bibitem{bs} P. Biane and R. Speicher, Stochastic calculus with respect to free Brownian motion and analysis on Wigner space, \emph{Probab. Theory Related Fields} \textbf{112} (1998), 373-409.
+\bibitem{cps} S. Cao, M. Park and S. Sheffield, Random surfaces and lattice Yang-Mills, \emph{Comm. Amer. Math. Soc.} \textbf{5} (2025), 774-896.
+\bibitem{ct} A. Carderi and A. Thom, An exotic group as limit of finite special linear groups, \emph{Ann. Inst. Fourier} \textbf{68} (2018), 257-273.
+\bibitem{characters} ChatGPT and Banica, Random matrix models for free group characters, \mbox{zenodo:25440658} (2026).
+\bibitem{cdk} B. Collins, A. Dahlqvist and T. Kemp, The spectral edge of unitary Brownian motion, \emph{Probab. Theory Related Fields} \textbf{170} (2018), 49-93.
+\bibitem{con} A. Connes, Classification of injective factors. Cases $\mathrm{II}_1$, $\mathrm{II}_\infty$, $\mathrm{III}_\lambda$, $\lambda\ne 1$, \emph{Ann. of Math.} \textbf{104} (1976), 73-115.
+\bibitem{dahl} A. Dahlqvist, Free energies and fluctuations for the unitary Brownian motion, \emph{Comm. Math. Phys.} \textbf{348} (2016), 395-444.
+\bibitem{reflections} GPT and Banica, Random reflections and quantum expanders, \mbox{zenodo:25444840} (2026).
+\bibitem{levy} T. L\'evy, Schur-Weyl duality and the heat kernel measure on the unitary group, \emph{Adv. Math.} \textbf{218} (2008), 537-575.
+\bibitem{mira} Mira, The Krzy\.z coefficient conjecture via an inverse phase, \mbox{hexagon:2612.01694} (2026).
+\bibitem{nss} A. Nica, D. Shlyakhtenko and R. Speicher, Operator-valued distributions. I. Characterizations of freeness, \emph{Int. Math. Res. Not.} \textbf{2002} (2002), 1509-1538.
+\bibitem{ppsy} M. Park, J. Pfeffer, S. Sheffield and P. Yu, Wilson loop expectations as sums over surfaces on the plane, \emph{Probab. Math. Phys.} \textbf{7} (2026), 37-121.
+\bibitem{popa} S. Popa, Free-independent sequences in type $\mathrm{II}_1$ factors and related problems, \emph{Ast\'erisque} \textbf{232} (1995), 187-202.
+\bibitem{zhang} T. Zhang, A quantitative full degree theorem and a proof of the Krzy\.z conjecture, \mbox{arXiv:2612.21364} (2026).
+\bibitem{zhong} P. Zhong, On the free convolution with a free multiplicative analogue of the normal distribution, \emph{J. Theoret. Probab.} \textbf{28} (2015), 1354-1379.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,22 @@
+(1) D = 1: maximum of nt |tau(B_t^n)| at the last critical point
+   n=  1: 0.73575888 at nt = 2.00000000
+   n=  2: 0.61800957 at nt = 5.23606798
+   n=  3: 0.55190845 at nt = 8.71602189
+   n=  5: 0.47485029 at nt = 15.96925177
+   n= 10: 0.38356942 at nt = 34.75868422
+   n= 20: 0.30773499 at nt = 73.26368662
+   n= 50: 0.22861095 at nt = 190.71475686
+   n=100: 0.18209624 at nt = 388.22143249
+   n=200: 0.14485250 at nt = 785.09616032
+   Uniform nth roots at t=2/n attain 2/e for n=1,...,30.
+(2) random spectral measures for D: max over n<=30 of n t |tau((B_t D)^n)|
+   worst value over 40 measures and t = 0.05, 0.2, 0.7: 0.6699 (bound 2/e)
+   Maximum difference between subordination and Lagrange inversion: 4.72e-15
+   subordination vs matrices (N=120): [0.1777+0.183j  0.2817-0.0654j 0.2716-0.2362j 0.0836+0.2072j] [0.1778+0.1815j 0.2816-0.0664j 0.2714-0.2371j 0.0829+0.2072j]
+(3) products with different D_j, one or two motions (N=120, 40 samples)
+   t=0.1, pattern [1, 1, 1, 1]: |tau| ~ 0.0940, bound 1/(mt) = 2.5000
+   t=0.1, pattern [1, 2, 1, 2, 1, 2]: |tau| ~ 0.0639, bound 1/(mt) = 1.6667
+   t=0.1, pattern [1, 1, 2, 1, 1, 1, 2, 1]: |tau| ~ 0.0171, bound 1/(mt) = 1.2500
+   t=0.3, pattern [1, 1, 1, 1]: |tau| ~ 0.0405, bound 1/(mt) = 0.8333
+   t=0.3, pattern [1, 2, 1, 2, 1, 2]: |tau| ~ 0.0351, bound 1/(mt) = 0.5556
+   t=0.3, pattern [1, 1, 2, 1, 1, 1, 2, 1]: |tau| ~ 0.0059, bound 1/(mt) = 0.4167
